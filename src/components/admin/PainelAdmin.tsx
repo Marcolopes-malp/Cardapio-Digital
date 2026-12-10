@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, LogOut, QrCode, Settings, UtensilsCrossed } from "lucide-react";
+import { ExternalLink, LogOut, /* QrCode, */ Settings, UtensilsCrossed } from "lucide-react";
 import { AbaCardapio } from "@/components/admin/AbaCardapio";
 import { AbaConfiguracoes } from "@/components/admin/AbaConfiguracoes";
-import { AbaQrCode } from "@/components/admin/AbaQrCode";
+// import { AbaQrCode } from "@/components/admin/AbaQrCode";
 import { LoginAdmin } from "@/components/admin/LoginAdmin";
 import { CARDAPIO_INICIAL } from "@/data/cardapio-inicial";
 import {
@@ -19,7 +19,7 @@ import type { CardapioPublicoDTO, CategoriaDTO, EstabelecimentoPublico } from "@
 
 /* eslint-disable @next/next/no-img-element -- logo local */
 
-type Aba = "cardapio" | "qrcode" | "configuracoes";
+type Aba = "cardapio" | /* "qrcode" | */ "configuracoes";
 
 export function PainelAdmin() {
   const [hidratado, setHidratado] = useState(false);
@@ -134,7 +134,7 @@ export function PainelAdmin() {
         <div className="mx-auto flex max-w-5xl gap-1 px-4">
           {[
             { id: "cardapio" as const, label: "Cardápio", Icone: UtensilsCrossed },
-            { id: "qrcode" as const, label: "QR Codes", Icone: QrCode },
+            // { id: "qrcode" as const, label: "QR Codes", Icone: QrCode },
             { id: "configuracoes" as const, label: "Configurações", Icone: Settings },
           ].map(({ id, label, Icone }) => {
             const ativa = aba === id;
@@ -158,7 +158,7 @@ export function PainelAdmin() {
 
       <main className="mx-auto max-w-5xl px-4 py-6">
         {aba === "cardapio" && <AbaCardapio categorias={categorias} onAtualizarCategorias={atualizarCategorias} />}
-        {aba === "qrcode" && <AbaQrCode estabelecimento={estabelecimento} />}
+        {/* {aba === "qrcode" && <AbaQrCode estabelecimento={estabelecimento} />} */}
         {aba === "configuracoes" && (
           <AbaConfiguracoes
             key={estabelecimento.nome + String(estabelecimento.aberto)}
