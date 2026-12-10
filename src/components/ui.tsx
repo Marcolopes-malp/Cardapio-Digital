@@ -22,9 +22,9 @@ import {
 import type { ProdutoTag } from "@/types/cardapio";
 
 export const estiloCampo =
-  "mt-1.5 w-full rounded-xl border border-[#E8E3DF] bg-white px-3 py-2.5 text-sm text-[#171717] outline-none transition-colors placeholder:text-[#66615F]/50 focus:border-[#76152F]/60";
+  "mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] outline-none transition-all placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15";
 
-export const estiloRotulo = "block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#66615F]";
+export const estiloRotulo = "block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748B]";
 
 const MAPA_ICONES: Record<string, LucideIcon> = {
   tudo: LayoutGrid,
@@ -47,7 +47,7 @@ export function iconeCategoria(id: string): LucideIcon {
 export function TagProduto({ tag }: { tag: ProdutoTag }) {
   if (tag === "Mais pedido") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#D6A51D]/15 px-2 py-0.5 text-[10px] font-semibold text-[#8F6E10]">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-semibold text-[#B45309]">
         <Star size={9} strokeWidth={2.5} className="fill-current" />
         Mais pedido
       </span>
@@ -55,7 +55,7 @@ export function TagProduto({ tag }: { tag: ProdutoTag }) {
   }
   if (tag === "Promoção") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#B42318] px-2 py-0.5 text-[10px] font-semibold text-white">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#E11D48] px-2 py-0.5 text-[10px] font-semibold text-white">
         <BadgePercent size={10} strokeWidth={2.5} />
         Promoção
       </span>
@@ -63,7 +63,7 @@ export function TagProduto({ tag }: { tag: ProdutoTag }) {
   }
   if (tag === "Novidade") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#76152F]/10 px-2 py-0.5 text-[10px] font-semibold text-[#76152F]">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#2563EB] ring-1 ring-[#BFDBFE]">
         <Sparkles size={9} strokeWidth={2.5} />
         Novidade
       </span>
@@ -71,7 +71,7 @@ export function TagProduto({ tag }: { tag: ProdutoTag }) {
   }
   if (tag === "Vegetariano") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#16856A]/10 px-2 py-0.5 text-[10px] font-semibold text-[#16856A]">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold text-[#059669]">
         <Leaf size={9} strokeWidth={2.5} />
         Vegetariano
       </span>
@@ -79,14 +79,14 @@ export function TagProduto({ tag }: { tag: ProdutoTag }) {
   }
   if (tag === "Picante") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#D9531E]/12 px-2 py-0.5 text-[10px] font-semibold text-[#B43C10]">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF7ED] px-2 py-0.5 text-[10px] font-semibold text-[#C2410C]">
         <Flame size={9} strokeWidth={2.5} />
         Picante
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full bg-[#66615F]/10 px-2 py-0.5 text-[10px] font-semibold text-[#66615F]">
+    <span className="inline-flex items-center rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#475569]">
       {tag}
     </span>
   );
@@ -121,7 +121,7 @@ export function Sheet({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#171717]/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0F172A]/45 backdrop-blur-[2px]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onFechar();
       }}
@@ -130,18 +130,18 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={titulo}
-        className="cd-rise w-full max-w-[460px] rounded-t-2xl bg-white shadow-[0_-8px_40px_rgba(23,23,23,0.2)]"
+        className="cd-rise w-full max-w-[460px] rounded-t-3xl bg-white shadow-[0_-12px_45px_rgba(15,23,42,0.18)]"
       >
-        <div className="flex justify-center pt-2.5">
-          <span className="h-1 w-9 rounded-full bg-[#66615F]/25" />
+        <div className="flex justify-center pt-3">
+          <span className="h-1 w-10 rounded-full bg-[#CBD5E1]" />
         </div>
-        <div className="flex items-center justify-between px-5 pb-2 pt-2">
-          <h2 className="font-display pr-3 text-lg font-semibold text-[#171717]">{titulo}</h2>
+        <div className="flex items-center justify-between px-5 pb-2 pt-2.5">
+          <h2 className="font-display pr-3 text-lg font-bold text-[#0F172A]">{titulo}</h2>
           <button
             type="button"
             onClick={onFechar}
             aria-label="Fechar"
-            className="-mr-1.5 rounded-lg p-1.5 text-[#66615F] transition-colors hover:bg-[#66615F]/10"
+            className="-mr-1.5 rounded-xl p-1.5 text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
           >
             <X size={18} strokeWidth={2} />
           </button>

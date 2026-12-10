@@ -4,32 +4,37 @@
   --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
-/* Paleta "Bordô Premium" do Cardápio Digital */
+/* Paleta "Azul Safira Luminoso" — moderna, limpa e executiva (sem tons dark pesados) */
 :root {
-  --cd-bordo: #76152f;
-  --cd-bordo-escuro: #5b1025;
-  --cd-dourado: #d6a51d;
-  --cd-dourado-escuro: #b98a14;
-  --cd-dourado-texto: #2b1500;
-  --cd-fundo: #faf9f5;
+  --cd-azul: #1d4ed8;
+  --cd-azul-vivo: #2563eb;
+  --cd-azul-profundo: #1e40af;
+  --cd-celeste: #0ea5e9;
+  --cd-gelo: #eff6ff;
+  --cd-fundo: #f4f7fb;
   --cd-superficie: #ffffff;
-  --cd-texto: #171717;
-  --cd-texto-secundario: #66615f;
-  --cd-borda: #e8e3df;
-  --cd-sucesso: #16856a;
+  --cd-texto: #0f172a;
+  --cd-texto-secundario: #64748b;
+  --cd-borda: #e2e8f0;
+  --cd-sucesso: #059669;
 }
 
-.cd-fundo-escuro {
+/* Fundo luminoso para tela de login e destaques */
+.cd-fundo-azul {
   background-image:
-    radial-gradient(95% 45% at 50% -12%, rgba(214, 165, 29, 0.24), transparent 62%),
-    linear-gradient(165deg, var(--cd-bordo) 0%, var(--cd-bordo-escuro) 78%);
+    radial-gradient(80% 55% at 85% 10%, rgba(56, 189, 248, 0.32), transparent 60%),
+    radial-gradient(70% 50% at 10% 90%, rgba(96, 165, 250, 0.25), transparent 60%),
+    linear-gradient(145deg, #1d4ed8 0%, #2563eb 48%, #0284c7 100%);
 }
 
-.cd-dourado-gradiente {
-  background-image: linear-gradient(100deg, var(--cd-dourado) 0%, var(--cd-dourado-escuro) 100%);
+/* Botão primário de ação — gradiente safira para celeste com brilho sutil */
+.cd-cta-gradiente {
+  background-image: linear-gradient(105deg, #2563eb 0%, #1d4ed8 55%, #0284c7 100%);
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.65);
 }
-.cd-dourado-gradiente:hover {
-  background-image: linear-gradient(100deg, var(--cd-dourado-escuro) 0%, var(--cd-dourado-escuro) 100%);
+.cd-cta-gradiente:hover {
+  background-image: linear-gradient(105deg, #1d4ed8 0%, #1e40af 55%, #0369a1 100%);
+  box-shadow: 0 12px 26px -8px rgba(29, 78, 216, 0.7);
 }
 
 html,
@@ -39,8 +44,8 @@ body {
 }
 
 body {
-  background-color: #faf9f5;
-  color: #171717;
+  background-color: #f4f7fb;
+  color: #0f172a;
   font-weight: 500;
 }
 
@@ -51,17 +56,14 @@ body {
   display: none;
 }
 
-@font-face {
-  font-family: "Intro Cond";
-  src: url("/fontes/intro-cond-semibold.ttf") format("truetype");
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* Plus Jakarta Sans para títulos modernos, limpos e autoritativos */
 .font-display {
-  font-family: "Intro Cond", "Inter", sans-serif;
-  letter-spacing: 0.01em;
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    -apple-system,
+    sans-serif;
+  letter-spacing: -0.025em;
 }
 
 @keyframes cd-rise {

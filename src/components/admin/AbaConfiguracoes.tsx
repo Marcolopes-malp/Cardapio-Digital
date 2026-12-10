@@ -113,10 +113,10 @@ export function AbaConfiguracoes({
 
   return (
     <form onSubmit={salvar} className="space-y-6">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
         <div>
-          <h3 className="font-display text-lg font-semibold text-[#171717]">Status do recebimento de pedidos</h3>
-          <p className="mt-0.5 text-xs text-[#66615F]">
+          <h3 className="font-display text-lg font-bold text-[#0F172A]">Status do recebimento de pedidos</h3>
+          <p className="mt-0.5 text-xs text-[#64748B]">
             Quando fechado, o cliente continua vendo o cardápio, mas o botão de enviar pedido fica bloqueado.
           </p>
         </div>
@@ -125,15 +125,15 @@ export function AbaConfiguracoes({
           onClick={() => setAberto((v) => !v)}
           className={
             "rounded-full px-4 py-2 text-xs font-bold transition-colors " +
-            (aberto ? "bg-[#16856A] text-white" : "bg-[#B42318] text-white")
+            (aberto ? "bg-[#059669] text-white" : "bg-[#E11D48] text-white")
           }
         >
           {aberto ? "● Aberto agora" : "● Fechado agora"}
         </button>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
-        <h3 className="font-display text-lg font-semibold text-[#76152F]">Dados do estabelecimento</h3>
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <h3 className="font-display text-lg font-bold text-[#0F172A]">Dados do estabelecimento</h3>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="cfg-nome" className={estiloRotulo}>
@@ -220,28 +220,28 @@ export function AbaConfiguracoes({
           </div>
         </div>
 
-        <div className="grid gap-4 border-t border-[#E8E3DF] pt-4 sm:grid-cols-2">
+        <div className="grid gap-4 border-t border-[#E2E8F0] pt-4 sm:grid-cols-2">
           <div>
             <span className={estiloRotulo}>Foto de capa (banner)</span>
             <div className="mt-2 flex items-center gap-3">
               {capa ? (
                 <div className="relative">
-                  <img src={capa} alt="Capa" className="h-16 w-28 rounded-xl object-cover ring-1 ring-[#E8E3DF]" />
+                  <img src={capa} alt="Capa" className="h-16 w-28 rounded-xl object-cover ring-1 ring-[#E2E8F0]" />
                   <button
                     type="button"
                     onClick={() => setCapa(null)}
-                    className="absolute -right-1.5 -top-1.5 rounded-full bg-[#B42318] p-1 text-white"
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-[#E11D48] p-1 text-white"
                   >
                     <X size={10} />
                   </button>
                 </div>
               ) : (
-                <div className="grid h-16 w-28 place-items-center rounded-xl border border-dashed border-[#D0C9C4] text-[11px] text-[#66615F]">
+                <div className="grid h-16 w-28 place-items-center rounded-xl border border-dashed border-[#CBD5E1] text-[11px] text-[#64748B]">
                   Sem capa
                 </div>
               )}
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E8E3DF] px-3 py-2 text-xs font-semibold hover:border-[#76152F]/40">
-                <Upload size={13} className="text-[#76152F]" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs font-semibold hover:border-[#93C5FD]">
+                <Upload size={13} className="text-[#2563EB]" />
                 Trocar capa
                 <input
                   type="file"
@@ -258,22 +258,22 @@ export function AbaConfiguracoes({
             <div className="mt-2 flex items-center gap-3">
               {logo ? (
                 <div className="relative">
-                  <img src={logo} alt="Logo" className="h-16 w-16 rounded-xl object-cover ring-1 ring-[#E8E3DF]" />
+                  <img src={logo} alt="Logo" className="h-16 w-16 rounded-xl object-cover ring-1 ring-[#E2E8F0]" />
                   <button
                     type="button"
                     onClick={() => setLogo(null)}
-                    className="absolute -right-1.5 -top-1.5 rounded-full bg-[#B42318] p-1 text-white"
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-[#E11D48] p-1 text-white"
                   >
                     <X size={10} />
                   </button>
                 </div>
               ) : (
-                <div className="grid h-16 w-16 place-items-center rounded-xl border border-dashed border-[#D0C9C4] text-[10px] text-[#66615F]">
+                <div className="grid h-16 w-16 place-items-center rounded-xl border border-dashed border-[#CBD5E1] text-[10px] text-[#64748B]">
                   Padrão
                 </div>
               )}
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E8E3DF] px-3 py-2 text-xs font-semibold hover:border-[#76152F]/40">
-                <Upload size={13} className="text-[#76152F]" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs font-semibold hover:border-[#93C5FD]">
+                <Upload size={13} className="text-[#2563EB]" />
                 Enviar logo
                 <input
                   type="file"
@@ -287,33 +287,33 @@ export function AbaConfiguracoes({
         </div>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
-        <h3 className="font-display text-lg font-semibold text-[#76152F]">Formas de atendimento</h3>
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <h3 className="font-display text-lg font-bold text-[#0F172A]">Formas de atendimento</h3>
         <div className="flex flex-wrap gap-5">
-          <label className="flex cursor-pointer items-center gap-2 text-sm">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-[#0F172A]">
             <input
               type="checkbox"
               checked={aceitaMesa}
               onChange={(e) => setAceitaMesa(e.target.checked)}
-              className="h-4 w-4 accent-[#76152F]"
+              className="h-4 w-4 accent-[#2563EB]"
             />
             Consumo na mesa
           </label>
-          <label className="flex cursor-pointer items-center gap-2 text-sm">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-[#0F172A]">
             <input
               type="checkbox"
               checked={aceitaRetirada}
               onChange={(e) => setAceitaRetirada(e.target.checked)}
-              className="h-4 w-4 accent-[#76152F]"
+              className="h-4 w-4 accent-[#2563EB]"
             />
             Retirada no balcão
           </label>
-          <label className="flex cursor-pointer items-center gap-2 text-sm">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-[#0F172A]">
             <input
               type="checkbox"
               checked={aceitaEntrega}
               onChange={(e) => setAceitaEntrega(e.target.checked)}
-              className="h-4 w-4 accent-[#76152F]"
+              className="h-4 w-4 accent-[#2563EB]"
             />
             Entrega (delivery)
           </label>
@@ -335,10 +335,10 @@ export function AbaConfiguracoes({
         )}
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
         <div className="flex items-center gap-2">
-          <Lock size={16} className="text-[#76152F]" />
-          <h3 className="font-display text-lg font-semibold text-[#76152F]">Alterar senha do painel (opcional)</h3>
+          <Lock size={16} className="text-[#2563EB]" />
+          <h3 className="font-display text-lg font-bold text-[#0F172A]">Alterar senha do painel (opcional)</h3>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -371,12 +371,12 @@ export function AbaConfiguracoes({
       </section>
 
       {erro && (
-        <p className="rounded-xl border border-[#B42318]/25 bg-[#B42318]/8 px-4 py-3 text-xs font-medium text-[#B42318]">
+        <p className="rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-4 py-3 text-xs font-medium text-[#E11D48]">
           {erro}
         </p>
       )}
       {sucesso && (
-        <p className="flex items-center gap-2 rounded-xl border border-[#16856A]/30 bg-[#16856A]/10 px-4 py-3 text-xs font-semibold text-[#126853]">
+        <p className="flex items-center gap-2 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-3 text-xs font-semibold text-[#047857]">
           <Check size={15} />
           {sucesso}
         </p>
@@ -390,7 +390,7 @@ export function AbaConfiguracoes({
               onRestaurarPadrao();
             }
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8E3DF] bg-white px-4 py-2.5 text-xs font-semibold text-[#66615F] hover:border-[#B42318]/40 hover:text-[#B42318]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-semibold text-[#64748B] hover:border-[#FECDD3] hover:text-[#E11D48]"
         >
           <RotateCcw size={14} />
           Restaurar cardápio padrão
@@ -398,7 +398,7 @@ export function AbaConfiguracoes({
 
         <button
           type="submit"
-          className="cd-dourado-gradiente inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-[#2B1500] shadow-sm"
+          className="cd-cta-gradiente inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white"
         >
           <Save size={16} />
           Salvar configurações

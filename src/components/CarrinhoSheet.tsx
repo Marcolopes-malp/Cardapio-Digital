@@ -121,11 +121,11 @@ export function CarrinhoSheet({
     <Sheet aberto={aberto} onFechar={onFechar} titulo="Sua sacola">
       {itens.length === 0 ? (
         <div className="py-10 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#76152F]/8 text-[#76152F]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2563EB]">
             <ShoppingBag size={22} />
           </div>
-          <p className="mt-3 text-sm font-semibold text-[#171717]">Sua sacola está vazia</p>
-          <p className="mt-1 text-xs text-[#66615F]">Escolha os pratos no cardápio para montar seu pedido.</p>
+          <p className="font-display mt-3 text-sm font-bold text-[#0F172A]">Sua sacola está vazia</p>
+          <p className="mt-1 text-xs text-[#64748B]">Escolha os pratos no cardápio para montar seu pedido.</p>
         </div>
       ) : (
         <div className="space-y-5 pt-2">
@@ -134,49 +134,49 @@ export function CarrinhoSheet({
             {itens.map((item) => {
               const unitario = calcularPrecoUnitario(item);
               return (
-                <div key={item.chave} className="rounded-xl border border-[#E8E3DF] bg-[#FAF9F5]/70 p-3">
+                <div key={item.chave} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#171717]">
+                      <p className="text-sm font-semibold text-[#0F172A]">
                         {item.produto.nome}
-                        {item.variacao && <span className="font-normal text-[#66615F]"> · {item.variacao.nome}</span>}
+                        {item.variacao && <span className="font-normal text-[#64748B]"> · {item.variacao.nome}</span>}
                       </p>
                       {item.complementos.length > 0 && (
-                        <p className="mt-0.5 text-[11px] text-[#66615F]">
+                        <p className="mt-0.5 text-[11px] text-[#64748B]">
                           + {item.complementos.map((c) => c.nome).join(", ")}
                         </p>
                       )}
-                      {item.obs && <p className="mt-0.5 text-[11px] italic text-[#66615F]">“{item.obs}”</p>}
+                      {item.obs && <p className="mt-0.5 text-[11px] italic text-[#64748B]">“{item.obs}”</p>}
                     </div>
-                    <p className="shrink-0 text-sm font-semibold tabular-nums text-[#76152F]">
-                      {brl(unitario * item.qtd)}
-                    </p>
+                    <p className="shrink-0 text-sm font-bold tabular-nums text-[#1D4ED8]">{brl(unitario * item.qtd)}</p>
                   </div>
 
                   <div className="mt-2.5 flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => onRemover(item.chave)}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#66615F] hover:text-[#B42318]"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] hover:text-[#E11D48]"
                     >
                       <Trash2 size={12} />
                       Remover
                     </button>
-                    <div className="flex items-center gap-2 rounded-lg border border-[#E8E3DF] bg-white px-1.5 py-0.5">
+                    <div className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-1.5 py-0.5">
                       <button
                         type="button"
                         onClick={() => onAlterarQtd(item.chave, -1)}
                         aria-label="Diminuir quantidade"
-                        className="rounded p-1 text-[#76152F] hover:bg-[#76152F]/8"
+                        className="rounded p-1 text-[#2563EB] hover:bg-[#EFF6FF]"
                       >
                         <Minus size={13} />
                       </button>
-                      <span className="min-w-5 text-center text-xs font-semibold tabular-nums">{item.qtd}</span>
+                      <span className="min-w-5 text-center text-xs font-bold tabular-nums text-[#0F172A]">
+                        {item.qtd}
+                      </span>
                       <button
                         type="button"
                         onClick={() => onAlterarQtd(item.chave, 1)}
                         aria-label="Aumentar quantidade"
-                        className="rounded p-1 text-[#76152F] hover:bg-[#76152F]/8"
+                        className="rounded p-1 text-[#2563EB] hover:bg-[#EFF6FF]"
                       >
                         <Plus size={13} />
                       </button>
@@ -196,10 +196,10 @@ export function CarrinhoSheet({
                   type="button"
                   onClick={() => setTipoPedido("mesa")}
                   className={
-                    "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold transition-colors " +
+                    "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold transition-all " +
                     (tipoEfetivo === "mesa"
-                      ? "border-[#76152F] bg-[#76152F]/8 text-[#76152F]"
-                      : "border-[#E8E3DF] bg-white text-[#66615F]")
+                      ? "border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8]"
+                      : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE]")
                   }
                 >
                   <Utensils size={16} />
@@ -211,10 +211,10 @@ export function CarrinhoSheet({
                   type="button"
                   onClick={() => setTipoPedido("retirada")}
                   className={
-                    "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold transition-colors " +
+                    "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold transition-all " +
                     (tipoEfetivo === "retirada"
-                      ? "border-[#76152F] bg-[#76152F]/8 text-[#76152F]"
-                      : "border-[#E8E3DF] bg-white text-[#66615F]")
+                      ? "border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8]"
+                      : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE]")
                   }
                 >
                   <Store size={16} />
@@ -226,10 +226,10 @@ export function CarrinhoSheet({
                   type="button"
                   onClick={() => setTipoPedido("entrega")}
                   className={
-                    "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold transition-colors " +
+                    "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold transition-all " +
                     (tipoEfetivo === "entrega"
-                      ? "border-[#76152F] bg-[#76152F]/8 text-[#76152F]"
-                      : "border-[#E8E3DF] bg-white text-[#66615F]")
+                      ? "border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8]"
+                      : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE]")
                   }
                 >
                   <Truck size={16} />
@@ -298,7 +298,6 @@ export function CarrinhoSheet({
               </>
             )}
 
-            {/* Pagamento combinado na entrega / balcão */}
             <div>
               <span className={estiloRotulo}>Pagamento na hora</span>
               <div className="mt-2 grid grid-cols-3 gap-2">
@@ -308,10 +307,10 @@ export function CarrinhoSheet({
                     type="button"
                     onClick={() => setFormaPagamento(forma)}
                     className={
-                      "rounded-xl border py-2 text-xs font-semibold transition-colors " +
+                      "rounded-xl border py-2 text-xs font-semibold transition-all " +
                       (formaPagamento === forma
-                        ? "border-[#76152F] bg-[#76152F] text-white"
-                        : "border-[#E8E3DF] bg-white text-[#66615F]")
+                        ? "border-[#2563EB] bg-[#2563EB] text-white shadow-sm"
+                        : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE]")
                     }
                   >
                     {forma}
@@ -351,38 +350,38 @@ export function CarrinhoSheet({
           </div>
 
           {/* Totais */}
-          <div className="space-y-1.5 rounded-xl border border-[#E8E3DF] bg-[#FAF9F5] p-3.5 text-sm">
-            <div className="flex justify-between text-xs text-[#66615F]">
+          <div className="space-y-1.5 rounded-xl border border-[#DBEAFE] bg-[#F8FAFC] p-3.5 text-sm">
+            <div className="flex justify-between text-xs text-[#64748B]">
               <span>Subtotal</span>
               <span className="tabular-nums">{brl(subtotal)}</span>
             </div>
             {tipoEfetivo === "entrega" && (
-              <div className="flex justify-between text-xs text-[#66615F]">
+              <div className="flex justify-between text-xs text-[#64748B]">
                 <span>Taxa de entrega</span>
                 <span className="tabular-nums">{taxaEntrega > 0 ? brl(taxaEntrega) : "Grátis"}</span>
               </div>
             )}
-            <div className="flex justify-between border-t border-[#E8E3DF] pt-2 text-base font-bold text-[#171717]">
+            <div className="flex justify-between border-t border-[#E2E8F0] pt-2 text-base font-bold text-[#0F172A]">
               <span>Total</span>
-              <span className="tabular-nums text-[#76152F]">{brl(total)}</span>
+              <span className="tabular-nums text-[#1D4ED8]">{brl(total)}</span>
             </div>
           </div>
 
           {!estabelecimento.aberto && (
-            <p className="rounded-xl border border-[#B42318]/25 bg-[#B42318]/8 px-3 py-2 text-xs font-medium text-[#B42318]">
+            <p className="rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#E11D48]">
               O estabelecimento está fechado no momento. Você pode consultar o cardápio e voltar no horário de
               funcionamento.
             </p>
           )}
 
           {erro && (
-            <p className="rounded-xl border border-[#B42318]/25 bg-[#B42318]/8 px-3 py-2 text-xs font-medium text-[#B42318]">
+            <p className="rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#E11D48]">
               {erro}
             </p>
           )}
 
           {enviado && (
-            <div className="rounded-xl border border-[#16856A]/30 bg-[#16856A]/10 px-3.5 py-3 text-xs text-[#126853]">
+            <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-3 text-xs text-[#047857]">
               <p className="font-semibold">WhatsApp aberto com seu pedido pronto!</p>
               <p className="mt-0.5">
                 Basta tocar em <strong>Enviar</strong> no WhatsApp para confirmar com o estabelecimento.
@@ -406,7 +405,7 @@ export function CarrinhoSheet({
               type="button"
               onClick={enviarNoWhatsapp}
               disabled={!estabelecimento.aberto}
-              className="cd-dourado-gradiente flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold text-[#2B1500] shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
+              className="cd-cta-gradiente flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50"
             >
               <MessageCircle size={18} strokeWidth={2.2} />
               Enviar pedido no WhatsApp · {brl(total)}
@@ -415,9 +414,9 @@ export function CarrinhoSheet({
             <button
               type="button"
               onClick={copiarMensagem}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E8E3DF] bg-white px-4 py-2.5 text-xs font-semibold text-[#66615F] transition-colors hover:border-[#76152F]/35 hover:text-[#171717]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-semibold text-[#475569] transition-colors hover:border-[#93C5FD] hover:text-[#1D4ED8]"
             >
-              {copiado ? <Check size={14} className="text-[#16856A]" /> : <Copy size={14} />}
+              {copiado ? <Check size={14} className="text-[#059669]" /> : <Copy size={14} />}
               {copiado ? "Resumo copiado!" : "Copiar resumo do pedido"}
             </button>
           </div>
