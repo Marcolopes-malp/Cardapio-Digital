@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Paleta "Bordô Premium" do Cardápio Digital */
+:root {
+  --cd-bordo: #76152f;
+  --cd-bordo-escuro: #5b1025;
+  --cd-dourado: #d6a51d;
+  --cd-dourado-escuro: #b98a14;
+  --cd-dourado-texto: #2b1500;
+  --cd-fundo: #faf9f5;
+  --cd-superficie: #ffffff;
+  --cd-texto: #171717;
+  --cd-texto-secundario: #66615f;
+  --cd-borda: #e8e3df;
+  --cd-sucesso: #16856a;
+}
+
+.cd-fundo-escuro {
+  background-image:
+    radial-gradient(95% 45% at 50% -12%, rgba(214, 165, 29, 0.24), transparent 62%),
+    linear-gradient(165deg, var(--cd-bordo) 0%, var(--cd-bordo-escuro) 78%);
+}
+
+.cd-dourado-gradiente {
+  background-image: linear-gradient(100deg, var(--cd-dourado) 0%, var(--cd-dourado-escuro) 100%);
+}
+.cd-dourado-gradiente:hover {
+  background-image: linear-gradient(100deg, var(--cd-dourado-escuro) 0%, var(--cd-dourado-escuro) 100%);
+}
+
+html,
+body {
+  min-height: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  background-color: #faf9f5;
+  color: #171717;
+  font-weight: 500;
+}
+
+.cd-hscroll {
+  scrollbar-width: none;
+}
+.cd-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+@font-face {
+  font-family: "Intro Cond";
+  src: url("/fontes/intro-cond-semibold.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-display {
+  font-family: "Intro Cond", "Inter", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+@keyframes cd-rise {
+  from {
+    transform: translateY(26px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.cd-rise {
+  animation: cd-rise 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes cd-fade-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.cd-fade-up {
+  animation: cd-fade-up 0.3s ease-out both;
+}

@@ -1,0 +1,409 @@
+"use client";
+
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Check, Lock, Save, Upload, X } from "lucide-react";
+import { estiloCampo, estiloRotulo } from "@/components/ui";
+import type { EstabelecimentoPublico } from "@/types/cardapio";
+
+/* eslint-disable @next/next/no-img-element -- preview de capa e logo */
+
+const CATEGORIAS_COMERCIO = [
+  "Pizzaria",
+  "Hamburgueria",
+  "Restaurante",
+  "Lanchonete",
+  "Cafeteria",
+  "Padaria",
+  "Doceria",
+  "Sorveteria",
+  "Bar & Petiscaria",
+  "Comida Japonesa",
+];
+
+export function AbaConfiguracoes({
+  estabelecimento,
+  onSalvo,
+}: {
+  estabelecimento: EstabelecimentoPublico;
+  onSalvo: () => Promise<void>;
+}) {
+  const [nome, setNome] = useState(estabelecimento.nome);
+  const [subtitulo, setSubtitulo] = useState(estabelecimento.subtitulo);
+  const [categoria, setCategoria] = useState(estabelecimento.categoria);
+  const [whatsapp, setWhatsapp] = useState(estabelecimento.whatsapp);
+  const [endereco, setEndereco] = useState(estabelecimento.endereco);
+  const [horario, setHorario] = useState(estabelecimento.horario);
+  const [mensagemBoasVindas, setMensagemBoasVindas] = useState(estabelecimento.mensagemBoasVindas);
+  const [aberto, setAberto] = useState(estabelecimento.aberto);
+  const [aceitaMesa, setAceitaMesa] = useState(estabelecimento.aceitaMesa);
+  const [aceitaRetirada, setAceitaRetirada] = useState(estabelecimento.aceitaRetirada);
+  const [aceitaEntrega, setAceitaEntrega] = useState(estabelecimento.aceitaEntrega);
+  const [taxaEntrega, setTaxaEntrega] = useState(String(estabelecimento.taxaEntrega));
+  const [capa, setCapa] = useState<string | null>(estabelecimento.capa);
+  const [logo, setLogo] = useState<string | null>(estabelecimento.logo);
+
+  const [senhaAtual, setSenhaAtual] = useState("");
+  const [novaSenha, setNovaSenha] = useState("");
+
+  const [salvando, setSalvando] = useState(false);
+  const [sucesso, setSucesso] = useState<string | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+
+  const subirImagem = async (e: ChangeEvent<HTMLInputElement>, destino: "capa" | "logo") => {
+    const arquivo = e.target.files?.[0];
+    if (!arquivo) return;
+    setErro(null);
+    const form = new FormData();
+    form.append("arquivo", arquivo);
+    const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+    const dados = (await res.json()) as { url?: string; erro?: string };
+    if (!res.ok || !dados.url) {
+      setErro(dados.erro || "Falha ao enviar imagem.");
+      return;
+    }
+    if (destino === "capa") setCapa(dados.url);
+    else setLogo(dados.url);
+  };
+
+  const salvar = async (e: FormEvent) => {
+    e.preventDefault();
+    setSalvando(true);
+    setErro(null);
+    setSucesso(null);
+
+    try {
+      const payload: Record<string, unknown> = {
+        nome,
+        subtitulo,
+        categoria,
+        whatsapp,
+        endereco,
+        horario,
+        mensagemBoasVindas,
+        aberto,
+        aceitaMesa,
+        aceitaRetirada,
+        aceitaEntrega,
+        taxaEntrega: Math.max(0, Number(taxaEntrega.replace(",", ".")) || 0),
+        capa,
+        logo,
+      };
+
+      if (novaSenha.trim()) {
+        payload.senhaAtual = senhaAtual;
+        payload.novaSenha = novaSenha.trim();
+      }
+
+      const res = await fetch("/api/admin/estabelecimento", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const dados = (await res.json().catch(() => ({}))) as { erro?: string };
+        setErro(dados.erro || "Erro ao salvar configurações.");
+        return;
+      }
+
+      setSenhaAtual("");
+      setNovaSenha("");
+      setSucesso("Configurações salvas com sucesso!");
+      await onSalvo();
+      setTimeout(() => setSucesso(null), 3000);
+    } catch {
+      setErro("Erro de conexão ao salvar.");
+    } finally {
+      setSalvando(false);
+    }
+  };
+
+  return (
+    <form onSubmit={salvar} className="space-y-6">
+      {/* Status Aberto / Fechado */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
+        <div>
+          <h3 className="font-display text-lg font-semibold text-[#171717]">Status do recebimento de pedidos</h3>
+          <p className="mt-0.5 text-xs text-[#66615F]">
+            Quando fechado, o cliente continua vendo o cardápio, mas o botão de enviar pedido fica bloqueado.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setAberto((v) => !v)}
+          className={
+            "rounded-full px-4 py-2 text-xs font-bold transition-colors " +
+            (aberto ? "bg-[#16856A] text-white" : "bg-[#B42318] text-white")
+          }
+        >
+          {aberto ? "● Aberto agora" : "● Fechado agora"}
+        </button>
+      </section>
+
+      {/* Dados principais */}
+      <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
+        <h3 className="font-display text-lg font-semibold text-[#76152F]">Dados do estabelecimento</h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cfg-nome" className={estiloRotulo}>
+              Nome do comércio *
+            </label>
+            <input id="cfg-nome" value={nome} onChange={(e) => setNome(e.target.value)} className={estiloCampo} />
+          </div>
+          <div>
+            <label htmlFor="cfg-subtitulo" className={estiloRotulo}>
+              Subtítulo / Slogan
+            </label>
+            <input
+              id="cfg-subtitulo"
+              value={subtitulo}
+              onChange={(e) => setSubtitulo(e.target.value)}
+              placeholder="Ex.: Pizzaria & Cozinha Artesanal"
+              className={estiloCampo}
+            />
+          </div>
+          <div>
+            <label htmlFor="cfg-cat" className={estiloRotulo}>
+              Segmento
+            </label>
+            <select
+              id="cfg-cat"
+              value={categoria}
+              onChange={(e) => setCategoria(e.target.value)}
+              className={estiloCampo}
+            >
+              {CATEGORIAS_COMERCIO.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="cfg-wpp" className={estiloRotulo}>
+              WhatsApp para receber pedidos (com DDD) *
+            </label>
+            <input
+              id="cfg-wpp"
+              value={whatsapp}
+              onChange={(e) => setWhatsapp(e.target.value)}
+              placeholder="Ex.: 5511999999999"
+              className={estiloCampo}
+            />
+          </div>
+          <div>
+            <label htmlFor="cfg-horario" className={estiloRotulo}>
+              Horário de funcionamento
+            </label>
+            <input
+              id="cfg-horario"
+              value={horario}
+              onChange={(e) => setHorario(e.target.value)}
+              placeholder="Ex.: Terça a Domingo · 18h às 23h"
+              className={estiloCampo}
+            />
+          </div>
+          <div>
+            <label htmlFor="cfg-endereco" className={estiloRotulo}>
+              Endereço
+            </label>
+            <input
+              id="cfg-endereco"
+              value={endereco}
+              onChange={(e) => setEndereco(e.target.value)}
+              placeholder="Rua, número e bairro"
+              className={estiloCampo}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="cfg-msg" className={estiloRotulo}>
+              Aviso de boas-vindas no topo do cardápio
+            </label>
+            <input
+              id="cfg-msg"
+              value={mensagemBoasVindas}
+              onChange={(e) => setMensagemBoasVindas(e.target.value)}
+              placeholder="Ex.: Peça direto pelo cardápio e finalize no WhatsApp!"
+              className={estiloCampo}
+            />
+          </div>
+        </div>
+
+        {/* Imagens */}
+        <div className="grid gap-4 border-t border-[#E8E3DF] pt-4 sm:grid-cols-2">
+          <div>
+            <span className={estiloRotulo}>Foto de capa (banner)</span>
+            <div className="mt-2 flex items-center gap-3">
+              {capa ? (
+                <div className="relative">
+                  <img src={capa} alt="Capa" className="h-16 w-28 rounded-xl object-cover ring-1 ring-[#E8E3DF]" />
+                  <button
+                    type="button"
+                    onClick={() => setCapa(null)}
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-[#B42318] p-1 text-white"
+                  >
+                    <X size={10} />
+                  </button>
+                </div>
+              ) : (
+                <div className="grid h-16 w-28 place-items-center rounded-xl border border-dashed border-[#D0C9C4] text-[11px] text-[#66615F]">
+                  Sem capa
+                </div>
+              )}
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E8E3DF] px-3 py-2 text-xs font-semibold hover:border-[#76152F]/40">
+                <Upload size={13} className="text-[#76152F]" />
+                Trocar capa
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => subirImagem(e, "capa")}
+                  className="hidden"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <span className={estiloRotulo}>Logo do comércio (opcional)</span>
+            <div className="mt-2 flex items-center gap-3">
+              {logo ? (
+                <div className="relative">
+                  <img src={logo} alt="Logo" className="h-16 w-16 rounded-xl object-cover ring-1 ring-[#E8E3DF]" />
+                  <button
+                    type="button"
+                    onClick={() => setLogo(null)}
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-[#B42318] p-1 text-white"
+                  >
+                    <X size={10} />
+                  </button>
+                </div>
+              ) : (
+                <div className="grid h-16 w-16 place-items-center rounded-xl border border-dashed border-[#D0C9C4] text-[10px] text-[#66615F]">
+                  Padrão
+                </div>
+              )}
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E8E3DF] px-3 py-2 text-xs font-semibold hover:border-[#76152F]/40">
+                <Upload size={13} className="text-[#76152F]" />
+                Enviar logo
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => subirImagem(e, "logo")}
+                  className="hidden"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modalidades e Entrega */}
+      <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
+        <h3 className="font-display text-lg font-semibold text-[#76152F]">Formas de atendimento</h3>
+        <div className="flex flex-wrap gap-5">
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={aceitaMesa}
+              onChange={(e) => setAceitaMesa(e.target.checked)}
+              className="h-4 w-4 accent-[#76152F]"
+            />
+            Consumo na mesa
+          </label>
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={aceitaRetirada}
+              onChange={(e) => setAceitaRetirada(e.target.checked)}
+              className="h-4 w-4 accent-[#76152F]"
+            />
+            Retirada no balcão
+          </label>
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={aceitaEntrega}
+              onChange={(e) => setAceitaEntrega(e.target.checked)}
+              className="h-4 w-4 accent-[#76152F]"
+            />
+            Entrega (delivery)
+          </label>
+        </div>
+
+        {aceitaEntrega && (
+          <div className="max-w-xs">
+            <label htmlFor="cfg-taxa" className={estiloRotulo}>
+              Taxa fixa de entrega (R$ — 0 para grátis)
+            </label>
+            <input
+              id="cfg-taxa"
+              inputMode="decimal"
+              value={taxaEntrega}
+              onChange={(e) => setTaxaEntrega(e.target.value)}
+              className={estiloCampo}
+            />
+          </div>
+        )}
+      </section>
+
+      {/* Alterar Senha */}
+      <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
+        <div className="flex items-center gap-2">
+          <Lock size={16} className="text-[#76152F]" />
+          <h3 className="font-display text-lg font-semibold text-[#76152F]">Alterar senha do painel (opcional)</h3>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cfg-senha-atual" className={estiloRotulo}>
+              Senha atual
+            </label>
+            <input
+              id="cfg-senha-atual"
+              type="password"
+              value={senhaAtual}
+              onChange={(e) => setSenhaAtual(e.target.value)}
+              placeholder="Preencha só se quiser trocar"
+              className={estiloCampo}
+            />
+          </div>
+          <div>
+            <label htmlFor="cfg-nova-senha" className={estiloRotulo}>
+              Nova senha
+            </label>
+            <input
+              id="cfg-nova-senha"
+              type="password"
+              value={novaSenha}
+              onChange={(e) => setNovaSenha(e.target.value)}
+              placeholder="Mínimo 4 caracteres"
+              className={estiloCampo}
+            />
+          </div>
+        </div>
+      </section>
+
+      {erro && (
+        <p className="rounded-xl border border-[#B42318]/25 bg-[#B42318]/8 px-4 py-3 text-xs font-medium text-[#B42318]">
+          {erro}
+        </p>
+      )}
+      {sucesso && (
+        <p className="flex items-center gap-2 rounded-xl border border-[#16856A]/30 bg-[#16856A]/10 px-4 py-3 text-xs font-semibold text-[#126853]">
+          <Check size={15} />
+          {sucesso}
+        </p>
+      )}
+
+      <div className="flex justify-end">
+        <button
+          type="submit"
+          disabled={salvando}
+          className="cd-dourado-gradiente inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-[#2B1500] shadow-sm disabled:opacity-60"
+        >
+          <Save size={16} />
+          {salvando ? "Salvando..." : "Salvar configurações"}
+        </button>
+      </div>
+    </form>
+  );
+}
