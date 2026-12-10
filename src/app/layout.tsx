@@ -11,11 +11,11 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cardápio Digital",
-  description: "Cardápio digital moderno com pedido direto no WhatsApp.",
+  title: "Good Plate · Cardápio Digital",
+  description: "Good Plate — Marmitas & Marmitas Fitness. Comida boa. Vida leve. Peça direto no WhatsApp.",
   icons: {
-    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/logo.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/goodplate.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/goodplate.png", sizes: "512x512", type: "image/png" }],
   },
 };
 

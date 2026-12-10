@@ -218,6 +218,11 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
                   key={mesa.numero}
                   className="break-inside-avoid rounded-2xl border-2 border-[#E7E1CF] bg-[#FFFDFA] p-4 text-center"
                 >
+                  <img
+                    src={estabelecimento.logo || "/goodplate.png"}
+                    alt={estabelecimento.nome}
+                    className="mx-auto mb-1.5 h-12 w-12 rounded-full object-cover"
+                  />
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#56851F]">
                     {estabelecimento.nome}
                   </p>

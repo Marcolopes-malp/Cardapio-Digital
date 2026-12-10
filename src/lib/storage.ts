@@ -1,7 +1,7 @@
 import { CARDAPIO_INICIAL } from "@/data/cardapio-inicial";
 import type { CardapioPublicoDTO } from "@/types/cardapio";
 
-const CHAVE_CARDAPIO = "cardapio_digital_dados_v1";
+const CHAVE_CARDAPIO = "goodplate_cardapio_v2";
 const CHAVE_SENHA = "cardapio_digital_senha_v1";
 const CHAVE_SESSAO = "cardapio_digital_admin_logado_v1";
 

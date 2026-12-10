@@ -30,8 +30,12 @@ export function LoginAdmin({ nomeEstabelecimento, onSucesso }: { nomeEstabelecim
   return (
     <main className="cd-fundo-natural grid min-h-dvh place-items-center p-4">
       <div className="w-full max-w-sm rounded-3xl border border-[#FFD21A]/25 bg-[#FFFDFA] p-6 shadow-[0_24px_60px_-16px_rgba(21,61,19,0.45)]">
-        <div className="flex items-center gap-3">
-          <img src="/logo.svg" alt="Cardápio Digital" className="h-10 w-10 rounded-xl shadow-sm" />
+        <div className="flex items-center gap-3.5">
+          <img
+            src="/goodplate.png"
+            alt="Good Plate"
+            className="h-14 w-14 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-[#E7E1CF]"
+          />
           <div className="min-w-0">
             <p className="font-display truncate text-xl font-bold text-[#153D13]">{nomeEstabelecimento}</p>
             <p className="text-xs text-[#5A6557]">Painel do estabelecimento · Cardápio Digital</p>

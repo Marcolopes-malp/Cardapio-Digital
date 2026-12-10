@@ -269,9 +269,11 @@ export function AbaConfiguracoes({
                   </button>
                 </div>
               ) : (
-                <div className="grid h-16 w-16 place-items-center rounded-xl border border-dashed border-[#C9C2B0] text-[10px] text-[#5A6557]">
-                  Padrão
-                </div>
+                <img
+                  src="/goodplate.png"
+                  alt="Logo padrão Good Plate"
+                  className="h-16 w-16 rounded-full object-cover ring-1 ring-[#E7E1CF]"
+                />
               )}
               <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E7E1CF] px-3 py-2 text-xs font-semibold hover:border-[#56851F]/50">
                 <Upload size={13} className="text-[#56851F]" />

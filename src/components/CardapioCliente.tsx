@@ -270,9 +270,9 @@ export function CardapioCliente({ dadosIniciais }: { dadosIniciais: CardapioPubl
         >
           <div className="flex items-center gap-2.5 px-4 pt-3">
             <img
-              src={estabelecimento.logo || "/logo.svg"}
+              src={estabelecimento.logo || "/goodplate.png"}
               alt={estabelecimento.nome}
-              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
+              className="h-10 w-10 shrink-0 rounded-full bg-[#FFFDFA] object-cover shadow-sm ring-1 ring-[#E7E1CF]"
             />
             <div className="min-w-0 flex-1">
               <p className="font-display truncate text-sm font-bold text-[#153D13]">{estabelecimento.nome}</p>
@@ -370,12 +370,21 @@ export function CardapioCliente({ dadosIniciais }: { dadosIniciais: CardapioPubl
               className="absolute inset-0 bg-[linear-gradient(105deg,#153D13_40%,rgba(21,61,19,0.88)_65%,rgba(86,133,31,0.3)_100%)]"
             />
             <div className="relative px-4 py-5">
-              <p className="font-display text-[24px] font-extrabold leading-tight tracking-tight text-[#FFFDFA]">
-                {estabelecimento.nome}
-              </p>
-              <p className="mt-0.5 text-[13px] font-semibold text-[#FFD21A]">
-                {estabelecimento.subtitulo || estabelecimento.categoria}
-              </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src={estabelecimento.logo || "/goodplate.png"}
+                  alt={estabelecimento.nome}
+                  className="h-16 w-16 shrink-0 rounded-full bg-[#FFFDFA] object-cover shadow-lg ring-2 ring-[#FFD21A]/75"
+                />
+                <div className="min-w-0">
+                  <p className="font-display text-[23px] font-extrabold leading-tight tracking-tight text-[#FFFDFA]">
+                    {estabelecimento.nome}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-semibold text-[#FFD21A]">
+                    {estabelecimento.subtitulo || estabelecimento.categoria}
+                  </p>
+                </div>
+              </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-2.5 py-1 font-semibold text-[#FFFDFA] backdrop-blur-sm">
@@ -534,6 +543,11 @@ export function CardapioCliente({ dadosIniciais }: { dadosIniciais: CardapioPubl
 
         {/* Rodapé discreto */}
         <footer className="mt-10 border-t border-[#E7E1CF] px-4 pt-5 text-center text-[11px] text-[#5A6557]">
+          <img
+            src={estabelecimento.logo || "/goodplate.png"}
+            alt={estabelecimento.nome}
+            className="mx-auto mb-2 h-12 w-12 rounded-full object-cover shadow-xs ring-1 ring-[#E7E1CF]"
+          />
           <p className="font-display font-bold text-[#153D13]">{estabelecimento.nome}</p>
           {estabelecimento.whatsapp && <p className="mt-0.5">WhatsApp: {formatarTelefone(estabelecimento.whatsapp)}</p>}
           <p className="mt-2 text-[10px] text-[#8B9488]">Cardápio Digital</p>

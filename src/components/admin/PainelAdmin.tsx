@@ -90,9 +90,9 @@ export function PainelAdmin() {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
             <img
-              src={estabelecimento.logo || "/logo.svg"}
-              alt="Cardápio Digital"
-              className="h-9 w-9 rounded-xl object-cover shadow-sm"
+              src={estabelecimento.logo || "/goodplate.png"}
+              alt={estabelecimento.nome}
+              className="h-10 w-10 rounded-full object-cover shadow-sm ring-1 ring-[#E7E1CF]"
             />
             <div>
               <p className="font-display text-lg font-bold leading-tight text-[#153D13]">{estabelecimento.nome}</p>
