@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Check, Clock, MapPin, Minus, Plus, Search, Settings, ShoppingBag, X } from "lucide-react";
 import { CarrinhoSheet } from "@/components/CarrinhoSheet";
 import { Sheet, TagProduto, iconeCategoria } from "@/components/ui";
 import { brl, formatarTelefone } from "@/lib/format";
+import { lerCardapioLocal } from "@/lib/storage";
 import { calcularSubtotal } from "@/lib/whatsapp";
 import type {
   CardapioPublicoDTO,
@@ -33,8 +35,12 @@ function gerarChaveItem(
   return `${produtoId}|${variacaoId ?? ""}|${compIds}|${obs.trim().toLowerCase()}`;
 }
 
-export function CardapioCliente({ dados, mesaInicial }: { dados: CardapioPublicoDTO; mesaInicial?: string }) {
-  const { estabelecimento, categorias } = dados;
+export function CardapioCliente({ dadosIniciais }: { dadosIniciais: CardapioPublicoDTO }) {
+  const searchParams = useSearchParams();
+  const mesaInicial = searchParams.get("mesa") ?? undefined;
+  const [dados, setDados] = useState<CardapioPublicoDTO>(dadosIniciais);
+  const { estabelecimento } = dados;
+  const categorias = useMemo(() => dados.categorias.filter((c) => c.ativa), [dados.categorias]);
 
   const [buscaAberta, setBuscaAberta] = useState(false);
   const [busca, setBusca] = useState("");
@@ -63,6 +69,7 @@ export function CardapioCliente({ dados, mesaInicial }: { dados: CardapioPublico
     let ativo = true;
     void Promise.resolve().then(() => {
       if (!ativo) return;
+      setDados(lerCardapioLocal());
       try {
         const salvo = window.localStorage.getItem(CHAVE_STORAGE);
         if (salvo) {
@@ -75,8 +82,13 @@ export function CardapioCliente({ dados, mesaInicial }: { dados: CardapioPublico
         setCarrinhoPronto(true);
       }
     });
+    const aoAtualizarStorage = () => {
+      setDados(lerCardapioLocal());
+    };
+    window.addEventListener("storage", aoAtualizarStorage);
     return () => {
       ativo = false;
+      window.removeEventListener("storage", aoAtualizarStorage);
     };
   }, []);
 

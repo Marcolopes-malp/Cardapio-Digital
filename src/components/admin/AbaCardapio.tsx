@@ -5,20 +5,20 @@ import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, Trash2 } from "lucide-re
 import { ModalProduto } from "@/components/admin/ModalProduto";
 import { TagProduto, iconeCategoria } from "@/components/ui";
 import { brl } from "@/lib/format";
+import { gerarId } from "@/lib/storage";
 import { ICONES_CATEGORIA, type CategoriaDTO, type ProdutoDTO } from "@/types/cardapio";
 
 /* eslint-disable @next/next/no-img-element -- miniaturas do cardápio */
 
 export function AbaCardapio({
   categorias,
-  onRecarregar,
+  onAtualizarCategorias,
 }: {
   categorias: CategoriaDTO[];
-  onRecarregar: () => Promise<void>;
+  onAtualizarCategorias: (novas: CategoriaDTO[]) => void;
 }) {
   const [novaCatNome, setNovaCatNome] = useState("");
   const [novaCatIcone, setNovaCatIcone] = useState("pratos");
-  const [criandoCat, setCriandoCat] = useState(false);
 
   const [editandoCatId, setEditandoCatId] = useState<string | null>(null);
   const [editCatNome, setEditCatNome] = useState("");
@@ -33,85 +33,88 @@ export function AbaCardapio({
   const totalProdutos = categorias.reduce((soma, c) => soma + c.produtos.length, 0);
   const pausados = categorias.reduce((soma, c) => soma + c.produtos.filter((p) => !p.disponivel).length, 0);
 
-  const criarCategoria = async (e: FormEvent) => {
+  const criarCategoria = (e: FormEvent) => {
     e.preventDefault();
     if (!novaCatNome.trim()) return;
-    setCriandoCat(true);
-    try {
-      await fetch("/api/admin/categorias", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome: novaCatNome.trim(), icone: novaCatIcone }),
-      });
-      setNovaCatNome("");
-      await onRecarregar();
-    } finally {
-      setCriandoCat(false);
-    }
+    const nova: CategoriaDTO = {
+      id: gerarId("cat"),
+      nome: novaCatNome.trim(),
+      icone: novaCatIcone,
+      ordem: categorias.length,
+      ativa: true,
+      produtos: [],
+    };
+    onAtualizarCategorias([...categorias, nova]);
+    setNovaCatNome("");
   };
 
-  const salvarEdicaoCategoria = async (id: string) => {
+  const salvarEdicaoCategoria = (id: string) => {
     if (!editCatNome.trim()) return;
-    await fetch(`/api/admin/categorias/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nome: editCatNome.trim(), icone: editCatIcone }),
-    });
+    onAtualizarCategorias(
+      categorias.map((c) => (c.id === id ? { ...c, nome: editCatNome.trim(), icone: editCatIcone } : c)),
+    );
     setEditandoCatId(null);
-    await onRecarregar();
   };
 
-  const alternarCategoria = async (cat: CategoriaDTO) => {
-    await fetch(`/api/admin/categorias/${cat.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ativa: !cat.ativa }),
-    });
-    await onRecarregar();
+  const alternarCategoria = (cat: CategoriaDTO) => {
+    onAtualizarCategorias(categorias.map((c) => (c.id === cat.id ? { ...c, ativa: !c.ativa } : c)));
   };
 
-  const moverCategoria = async (indice: number, direcao: -1 | 1) => {
+  const moverCategoria = (indice: number, direcao: -1 | 1) => {
     const destino = indice + direcao;
     if (destino < 0 || destino >= categorias.length) return;
     const novaOrdem = [...categorias];
     const [movida] = novaOrdem.splice(indice, 1);
     if (!movida) return;
     novaOrdem.splice(destino, 0, movida);
-    await fetch("/api/admin/categorias/ordem", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: novaOrdem.map((c) => c.id) }),
-    });
-    await onRecarregar();
+    onAtualizarCategorias(novaOrdem.map((c, i) => ({ ...c, ordem: i })));
   };
 
-  const excluirCategoria = async (cat: CategoriaDTO) => {
+  const excluirCategoria = (cat: CategoriaDTO) => {
     const ok = window.confirm(
       `Excluir a categoria “${cat.nome}”? Todos os ${cat.produtos.length} produto(s) dela também serão removidos.`,
     );
     if (!ok) return;
-    await fetch(`/api/admin/categorias/${cat.id}`, { method: "DELETE" });
-    await onRecarregar();
+    onAtualizarCategorias(categorias.filter((c) => c.id !== cat.id));
   };
 
-  const alternarProduto = async (produto: ProdutoDTO) => {
-    await fetch(`/api/admin/produtos/${produto.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ disponivel: !produto.disponivel }),
-    });
-    await onRecarregar();
+  const alternarProduto = (produto: ProdutoDTO) => {
+    onAtualizarCategorias(
+      categorias.map((c) => ({
+        ...c,
+        produtos: c.produtos.map((p) => (p.id === produto.id ? { ...p, disponivel: !p.disponivel } : p)),
+      })),
+    );
   };
 
-  const excluirProduto = async (produto: ProdutoDTO) => {
+  const excluirProduto = (produto: ProdutoDTO) => {
     if (!window.confirm(`Excluir “${produto.nome}” do cardápio?`)) return;
-    await fetch(`/api/admin/produtos/${produto.id}`, { method: "DELETE" });
-    await onRecarregar();
+    onAtualizarCategorias(
+      categorias.map((c) => ({
+        ...c,
+        produtos: c.produtos.filter((p) => p.id !== produto.id),
+      })),
+    );
+  };
+
+  const salvarProduto = (produtoSalvo: ProdutoDTO) => {
+    const semAntigo = categorias.map((c) => ({
+      ...c,
+      produtos: c.produtos.filter((p) => p.id !== produtoSalvo.id),
+    }));
+
+    const atualizado = semAntigo.map((c) => {
+      if (c.id !== produtoSalvo.categoriaId) return c;
+      const lista = [...c.produtos, { ...produtoSalvo, ordem: c.produtos.length }];
+      return { ...c, produtos: lista };
+    });
+
+    onAtualizarCategorias(atualizado);
+    setModalProduto({ aberto: false, categoriaPadraoId: "", produto: null });
   };
 
   return (
     <div className="space-y-6">
-      {/* Resumo + criar categoria */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl border border-[#E8E3DF] bg-white p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#66615F]">Categorias</p>
@@ -127,7 +130,6 @@ export function AbaCardapio({
         </div>
       </div>
 
-      {/* Nova categoria */}
       <form
         onSubmit={criarCategoria}
         className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E8E3DF] bg-white p-4"
@@ -152,7 +154,7 @@ export function AbaCardapio({
         </select>
         <button
           type="submit"
-          disabled={criandoCat || !novaCatNome.trim()}
+          disabled={!novaCatNome.trim()}
           className="inline-flex items-center gap-1.5 rounded-xl bg-[#76152F] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5B1025] disabled:opacity-50"
         >
           <Plus size={15} />
@@ -160,7 +162,6 @@ export function AbaCardapio({
         </button>
       </form>
 
-      {/* Lista de categorias */}
       <div className="space-y-4">
         {categorias.map((cat, idx) => {
           const Icone = iconeCategoria(cat.icone);
@@ -174,7 +175,6 @@ export function AbaCardapio({
                 (cat.ativa ? "border-[#E8E3DF]" : "border-dashed border-[#D0C9C4] opacity-80")
               }
             >
-              {/* Cabeçalho da categoria */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8E3DF] bg-[#FAF9F5]/80 px-4 py-3">
                 {emEdicao ? (
                   <div className="flex flex-1 flex-wrap items-center gap-2">
@@ -280,7 +280,6 @@ export function AbaCardapio({
                 </div>
               </div>
 
-              {/* Produtos da categoria */}
               {cat.produtos.length === 0 ? (
                 <div className="px-4 py-6 text-center text-xs text-[#66615F]">
                   Nenhum produto nesta categoria ainda.
@@ -382,10 +381,7 @@ export function AbaCardapio({
           categoriaPadraoId={modalProduto.categoriaPadraoId}
           produtoEdicao={modalProduto.produto}
           onFechar={() => setModalProduto({ aberto: false, categoriaPadraoId: "", produto: null })}
-          onSalvo={async () => {
-            setModalProduto({ aberto: false, categoriaPadraoId: "", produto: null });
-            await onRecarregar();
-          }}
+          onSalvar={salvarProduto}
         />
       )}
     </div>

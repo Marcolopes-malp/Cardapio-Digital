@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Plus, Trash2, Upload, X } from "lucide-react";
 import { estiloCampo, estiloRotulo } from "@/components/ui";
+import { gerarId, lerImagemComprimida } from "@/lib/storage";
 import { TAGS_DISPONIVEIS, type CategoriaDTO, type ProdutoDTO, type ProdutoTag } from "@/types/cardapio";
 
 /* eslint-disable @next/next/no-img-element -- preview de foto do produto */
@@ -29,10 +30,10 @@ interface ModalProdutoProps {
   categoriaPadraoId: string;
   produtoEdicao: ProdutoDTO | null;
   onFechar: () => void;
-  onSalvo: () => void;
+  onSalvar: (produto: ProdutoDTO) => void;
 }
 
-export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onFechar, onSalvo }: ModalProdutoProps) {
+export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onFechar, onSalvar }: ModalProdutoProps) {
   const [nome, setNome] = useState(produtoEdicao?.nome ?? "");
   const [categoriaId, setCategoriaId] = useState(produtoEdicao?.categoriaId ?? categoriaPadraoId);
   const [descricao, setDescricao] = useState(produtoEdicao?.descricao ?? "");
@@ -56,96 +57,87 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
   );
 
   const [enviandoFoto, setEnviandoFoto] = useState(false);
-  const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   const alternarTag = (tag: ProdutoTag) => {
     setTags((atual) => (atual.includes(tag) ? atual.filter((t) => t !== tag) : [...atual, tag]));
   };
 
-  const fazerUploadFoto = async (e: ChangeEvent<HTMLInputElement>) => {
+  const carregarFotoLocal = async (e: ChangeEvent<HTMLInputElement>) => {
     const arquivo = e.target.files?.[0];
     if (!arquivo) return;
     setEnviandoFoto(true);
     setErro(null);
     try {
-      const form = new FormData();
-      form.append("arquivo", arquivo);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-      const dados = (await res.json()) as { url?: string; erro?: string };
-      if (!res.ok || !dados.url) {
-        setErro(dados.erro || "Não foi possível enviar a imagem.");
-        return;
-      }
-      setFoto(dados.url);
+      const dataUrl = await lerImagemComprimida(arquivo, 720);
+      setFoto(dataUrl);
     } catch {
-      setErro("Falha ao enviar a imagem.");
+      setErro("Não foi possível carregar esta imagem. Use JPG, PNG ou WebP.");
     } finally {
       setEnviandoFoto(false);
     }
   };
 
-  const salvar = async (e: FormEvent) => {
+  const salvar = (e: FormEvent) => {
     e.preventDefault();
     if (!nome.trim()) {
       setErro("Informe o nome do produto.");
       return;
     }
+
+    const variacoesLimpas = variacoes
+      .filter((v) => v.nome.trim())
+      .map((v, idx) => ({
+        id: gerarId("var"),
+        nome: v.nome.trim(),
+        preco: Math.max(0, Number(v.preco.replace(",", ".")) || 0),
+        ordem: idx,
+      }));
+
     const precoNum = Number(preco.replace(",", "."));
-    if (variacoes.length === 0 && (!Number.isFinite(precoNum) || precoNum < 0)) {
+    if (variacoesLimpas.length === 0 && (!Number.isFinite(precoNum) || precoNum < 0)) {
       setErro("Informe um preço válido (ou adicione variações de tamanho).");
       return;
     }
 
-    setSalvando(true);
-    setErro(null);
-    try {
-      const payload = {
-        categoriaId,
-        nome: nome.trim(),
-        descricao: descricao.trim(),
-        preco: Number.isFinite(precoNum) ? precoNum : 0,
-        foto,
-        porcao: porcao.trim() || null,
-        tags,
-        disponivel,
-        variacoes: variacoes
-          .filter((v) => v.nome.trim())
-          .map((v) => ({ nome: v.nome.trim(), preco: Number(v.preco.replace(",", ".")) || 0 })),
-        gruposComplemento: grupos
-          .filter((g) => g.nome.trim())
-          .map((g) => ({
-            nome: g.nome.trim(),
-            obrigatorio: g.obrigatorio,
-            min: g.obrigatorio ? 1 : 0,
-            max: Math.max(1, Number(g.max) || 1),
-            opcoes: g.opcoes
-              .filter((o) => o.nome.trim())
-              .map((o) => ({ nome: o.nome.trim(), preco: Number(o.preco.replace(",", ".")) || 0 })),
+    const precoFinal =
+      variacoesLimpas.length > 0 ? Math.min(...variacoesLimpas.map((v) => v.preco)) : Math.max(0, precoNum || 0);
+
+    const gruposLimpos = grupos
+      .filter((g) => g.nome.trim())
+      .map((g, gIdx) => ({
+        id: gerarId("grp"),
+        nome: g.nome.trim(),
+        obrigatorio: g.obrigatorio,
+        min: g.obrigatorio ? 1 : 0,
+        max: Math.max(1, Number(g.max) || 1),
+        ordem: gIdx,
+        opcoes: g.opcoes
+          .filter((o) => o.nome.trim())
+          .map((o, oIdx) => ({
+            id: gerarId("op"),
+            nome: o.nome.trim(),
+            preco: Math.max(0, Number(o.preco.replace(",", ".")) || 0),
+            ordem: oIdx,
           })),
-      };
+      }));
 
-      const url = produtoEdicao ? `/api/admin/produtos/${produtoEdicao.id}` : "/api/admin/produtos";
-      const method = produtoEdicao ? "PUT" : "POST";
+    const produtoMontado: ProdutoDTO = {
+      id: produtoEdicao?.id ?? gerarId("prod"),
+      categoriaId,
+      nome: nome.trim(),
+      descricao: descricao.trim(),
+      preco: precoFinal,
+      foto,
+      porcao: porcao.trim() || null,
+      tags,
+      disponivel,
+      ordem: produtoEdicao?.ordem ?? 999,
+      variacoes: variacoesLimpas,
+      gruposComplemento: gruposLimpos,
+    };
 
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const dados = (await res.json().catch(() => ({}))) as { erro?: string };
-        setErro(dados.erro || "Erro ao salvar produto.");
-        return;
-      }
-
-      onSalvo();
-    } catch {
-      setErro("Erro de conexão ao salvar.");
-    } finally {
-      setSalvando(false);
-    }
+    onSalvar(produtoMontado);
   };
 
   return (
@@ -283,11 +275,11 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
 
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E3DF] bg-white px-3.5 py-2 text-xs font-semibold text-[#171717] hover:border-[#76152F]/40">
                 <Upload size={14} className="text-[#76152F]" />
-                {enviandoFoto ? "Enviando..." : "Enviar foto (JPG/PNG/WebP)"}
+                {enviandoFoto ? "Processando..." : "Escolher foto (JPG/PNG/WebP)"}
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  onChange={fazerUploadFoto}
+                  onChange={carregarFotoLocal}
                   className="hidden"
                 />
               </label>
@@ -525,10 +517,9 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
             </button>
             <button
               type="submit"
-              disabled={salvando}
-              className="cd-dourado-gradiente rounded-xl px-5 py-2.5 text-xs font-bold text-[#2B1500] shadow-sm disabled:opacity-60"
+              className="cd-dourado-gradiente rounded-xl px-5 py-2.5 text-xs font-bold text-[#2B1500] shadow-sm"
             >
-              {salvando ? "Salvando..." : produtoEdicao ? "Salvar alterações" : "Criar produto"}
+              {produtoEdicao ? "Salvar alterações" : "Criar produto"}
             </button>
           </div>
         </form>

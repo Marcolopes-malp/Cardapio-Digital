@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Check, Lock, Save, Upload, X } from "lucide-react";
+import { Check, Lock, RotateCcw, Save, Upload, X } from "lucide-react";
 import { estiloCampo, estiloRotulo } from "@/components/ui";
+import { normalizarWhatsapp } from "@/lib/format";
+import { lerImagemComprimida, obterSenhaAdmin, salvarSenhaAdmin } from "@/lib/storage";
 import type { EstabelecimentoPublico } from "@/types/cardapio";
 
 /* eslint-disable @next/next/no-img-element -- preview de capa e logo */
@@ -22,10 +24,12 @@ const CATEGORIAS_COMERCIO = [
 
 export function AbaConfiguracoes({
   estabelecimento,
-  onSalvo,
+  onSalvarEstabelecimento,
+  onRestaurarPadrao,
 }: {
   estabelecimento: EstabelecimentoPublico;
-  onSalvo: () => Promise<void>;
+  onSalvarEstabelecimento: (atualizado: EstabelecimentoPublico) => void;
+  onRestaurarPadrao: () => void;
 }) {
   const [nome, setNome] = useState(estabelecimento.nome);
   const [subtitulo, setSubtitulo] = useState(estabelecimento.subtitulo);
@@ -45,82 +49,70 @@ export function AbaConfiguracoes({
   const [senhaAtual, setSenhaAtual] = useState("");
   const [novaSenha, setNovaSenha] = useState("");
 
-  const [salvando, setSalvando] = useState(false);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
-  const subirImagem = async (e: ChangeEvent<HTMLInputElement>, destino: "capa" | "logo") => {
+  const carregarImagem = async (e: ChangeEvent<HTMLInputElement>, destino: "capa" | "logo") => {
     const arquivo = e.target.files?.[0];
     if (!arquivo) return;
     setErro(null);
-    const form = new FormData();
-    form.append("arquivo", arquivo);
-    const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-    const dados = (await res.json()) as { url?: string; erro?: string };
-    if (!res.ok || !dados.url) {
-      setErro(dados.erro || "Falha ao enviar imagem.");
-      return;
+    try {
+      const dataUrl = await lerImagemComprimida(arquivo, destino === "capa" ? 960 : 320);
+      if (destino === "capa") setCapa(dataUrl);
+      else setLogo(dataUrl);
+    } catch {
+      setErro("Não foi possível carregar a imagem.");
     }
-    if (destino === "capa") setCapa(dados.url);
-    else setLogo(dados.url);
   };
 
-  const salvar = async (e: FormEvent) => {
+  const salvar = (e: FormEvent) => {
     e.preventDefault();
-    setSalvando(true);
     setErro(null);
     setSucesso(null);
 
-    try {
-      const payload: Record<string, unknown> = {
-        nome,
-        subtitulo,
-        categoria,
-        whatsapp,
-        endereco,
-        horario,
-        mensagemBoasVindas,
-        aberto,
-        aceitaMesa,
-        aceitaRetirada,
-        aceitaEntrega,
-        taxaEntrega: Math.max(0, Number(taxaEntrega.replace(",", ".")) || 0),
-        capa,
-        logo,
-      };
+    if (!nome.trim()) {
+      setErro("Informe o nome do comércio.");
+      return;
+    }
 
-      if (novaSenha.trim()) {
-        payload.senhaAtual = senhaAtual;
-        payload.novaSenha = novaSenha.trim();
-      }
-
-      const res = await fetch("/api/admin/estabelecimento", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const dados = (await res.json().catch(() => ({}))) as { erro?: string };
-        setErro(dados.erro || "Erro ao salvar configurações.");
+    if (novaSenha.trim()) {
+      if (novaSenha.trim().length < 4) {
+        setErro("A nova senha deve ter pelo menos 4 caracteres.");
         return;
       }
-
-      setSenhaAtual("");
-      setNovaSenha("");
-      setSucesso("Configurações salvas com sucesso!");
-      await onSalvo();
-      setTimeout(() => setSucesso(null), 3000);
-    } catch {
-      setErro("Erro de conexão ao salvar.");
-    } finally {
-      setSalvando(false);
+      if (senhaAtual !== obterSenhaAdmin()) {
+        setErro("Senha atual incorreta.");
+        return;
+      }
+      salvarSenhaAdmin(novaSenha.trim());
     }
+
+    onSalvarEstabelecimento({
+      ...estabelecimento,
+      nome: nome.trim(),
+      subtitulo: subtitulo.trim(),
+      categoria,
+      whatsapp: normalizarWhatsapp(whatsapp),
+      endereco: endereco.trim(),
+      horario: horario.trim(),
+      mensagemBoasVindas: mensagemBoasVindas.trim(),
+      aberto,
+      aceitaMesa,
+      aceitaRetirada,
+      aceitaEntrega,
+      taxaEntrega: Math.max(0, Number(taxaEntrega.replace(",", ".")) || 0),
+      capa,
+      logo,
+    });
+
+    setSenhaAtual("");
+    setNovaSenha("");
+    setSucesso("Configurações salvas com sucesso!");
+    setTimeout(() => setSucesso(null), 3000);
   };
 
   return (
     <form onSubmit={salvar} className="space-y-6">
-      {/* Status Aberto / Fechado */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
         <div>
           <h3 className="font-display text-lg font-semibold text-[#171717]">Status do recebimento de pedidos</h3>
@@ -140,7 +132,6 @@ export function AbaConfiguracoes({
         </button>
       </section>
 
-      {/* Dados principais */}
       <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
         <h3 className="font-display text-lg font-semibold text-[#76152F]">Dados do estabelecimento</h3>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -229,7 +220,6 @@ export function AbaConfiguracoes({
           </div>
         </div>
 
-        {/* Imagens */}
         <div className="grid gap-4 border-t border-[#E8E3DF] pt-4 sm:grid-cols-2">
           <div>
             <span className={estiloRotulo}>Foto de capa (banner)</span>
@@ -256,7 +246,7 @@ export function AbaConfiguracoes({
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) => subirImagem(e, "capa")}
+                  onChange={(e) => carregarImagem(e, "capa")}
                   className="hidden"
                 />
               </label>
@@ -288,7 +278,7 @@ export function AbaConfiguracoes({
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) => subirImagem(e, "logo")}
+                  onChange={(e) => carregarImagem(e, "logo")}
                   className="hidden"
                 />
               </label>
@@ -297,7 +287,6 @@ export function AbaConfiguracoes({
         </div>
       </section>
 
-      {/* Modalidades e Entrega */}
       <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
         <h3 className="font-display text-lg font-semibold text-[#76152F]">Formas de atendimento</h3>
         <div className="flex flex-wrap gap-5">
@@ -346,7 +335,6 @@ export function AbaConfiguracoes({
         )}
       </section>
 
-      {/* Alterar Senha */}
       <section className="space-y-4 rounded-2xl border border-[#E8E3DF] bg-white p-5">
         <div className="flex items-center gap-2">
           <Lock size={16} className="text-[#76152F]" />
@@ -394,14 +382,26 @@ export function AbaConfiguracoes({
         </p>
       )}
 
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("Restaurar o cardápio de demonstração padrão? Suas alterações locais serão limpas.")) {
+              onRestaurarPadrao();
+            }
+          }}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8E3DF] bg-white px-4 py-2.5 text-xs font-semibold text-[#66615F] hover:border-[#B42318]/40 hover:text-[#B42318]"
+        >
+          <RotateCcw size={14} />
+          Restaurar cardápio padrão
+        </button>
+
         <button
           type="submit"
-          disabled={salvando}
-          className="cd-dourado-gradiente inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-[#2B1500] shadow-sm disabled:opacity-60"
+          className="cd-dourado-gradiente inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-[#2B1500] shadow-sm"
         >
           <Save size={16} />
-          {salvando ? "Salvando..." : "Salvar configurações"}
+          Salvar configurações
         </button>
       </div>
     </form>

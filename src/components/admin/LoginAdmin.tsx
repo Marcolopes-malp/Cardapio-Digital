@@ -4,39 +4,27 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, Lock } from "lucide-react";
 import { estiloCampo, estiloRotulo } from "@/components/ui";
+import { definirLogadoAdmin, obterSenhaAdmin } from "@/lib/storage";
 
 /* eslint-disable @next/next/no-img-element -- logo local */
 
 export function LoginAdmin({ nomeEstabelecimento, onSucesso }: { nomeEstabelecimento: string; onSucesso: () => void }) {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState<string | null>(null);
-  const [entrando, setEntrando] = useState(false);
 
-  const enviar = async (e: FormEvent) => {
+  const enviar = (e: FormEvent) => {
     e.preventDefault();
     if (!senha.trim()) {
       setErro("Informe a senha do painel.");
       return;
     }
-    setEntrando(true);
-    setErro(null);
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ senha }),
-      });
-      if (!res.ok) {
-        const dados = (await res.json().catch(() => ({}))) as { erro?: string };
-        setErro(dados.erro || "Senha incorreta.");
-        return;
-      }
-      onSucesso();
-    } catch {
-      setErro("Erro de conexão ao tentar entrar.");
-    } finally {
-      setEntrando(false);
+    if (senha.trim() !== obterSenhaAdmin()) {
+      setErro("Senha incorreta. (Padrão inicial: admin123)");
+      return;
     }
+    definirLogadoAdmin(true);
+    setErro(null);
+    onSucesso();
   };
 
   return (
@@ -61,7 +49,7 @@ export function LoginAdmin({ nomeEstabelecimento, onSucesso }: { nomeEstabelecim
               autoFocus
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              placeholder="Digite sua senha"
+              placeholder="Digite sua senha (padrão: admin123)"
               className={estiloCampo}
             />
           </div>
@@ -74,11 +62,10 @@ export function LoginAdmin({ nomeEstabelecimento, onSucesso }: { nomeEstabelecim
 
           <button
             type="submit"
-            disabled={entrando}
-            className="cd-dourado-gradiente flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-[#2B1500] shadow-sm disabled:opacity-60"
+            className="cd-dourado-gradiente flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-[#2B1500] shadow-sm"
           >
             <Lock size={15} />
-            {entrando ? "Entrando..." : "Entrar no painel"}
+            Entrar no painel
           </button>
         </form>
 
