@@ -28,13 +28,13 @@ export function LoginAdmin({ nomeEstabelecimento, onSucesso }: { nomeEstabelecim
   };
 
   return (
-    <main className="cd-fundo-azul grid min-h-dvh place-items-center p-4">
-      <div className="w-full max-w-sm rounded-3xl border border-white/25 bg-white p-6 shadow-[0_24px_60px_-16px_rgba(15,23,42,0.35)]">
+    <main className="cd-fundo-natural grid min-h-dvh place-items-center p-4">
+      <div className="w-full max-w-sm rounded-3xl border border-[#FFD21A]/25 bg-[#FFFDFA] p-6 shadow-[0_24px_60px_-16px_rgba(21,61,19,0.45)]">
         <div className="flex items-center gap-3">
           <img src="/logo.svg" alt="Cardápio Digital" className="h-10 w-10 rounded-xl shadow-sm" />
           <div className="min-w-0">
-            <p className="font-display truncate text-xl font-bold text-[#0F172A]">{nomeEstabelecimento}</p>
-            <p className="text-xs text-[#64748B]">Painel do estabelecimento · Cardápio Digital</p>
+            <p className="font-display truncate text-xl font-bold text-[#153D13]">{nomeEstabelecimento}</p>
+            <p className="text-xs text-[#5A6557]">Painel do estabelecimento · Cardápio Digital</p>
           </div>
         </div>
 
@@ -55,24 +55,24 @@ export function LoginAdmin({ nomeEstabelecimento, onSucesso }: { nomeEstabelecim
           </div>
 
           {erro && (
-            <p className="rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#E11D48]">
+            <p className="rounded-xl border border-[#C93B2B]/25 bg-[#C93B2B]/10 px-3 py-2 text-xs font-medium text-[#C93B2B]">
               {erro}
             </p>
           )}
 
           <button
             type="submit"
-            className="cd-cta-gradiente flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white"
+            className="cd-cta-gradiente flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold text-[#153D13]"
           >
             <Lock size={15} />
             Entrar no painel
           </button>
         </form>
 
-        <div className="mt-5 border-t border-[#E2E8F0] pt-4 text-center">
+        <div className="mt-5 border-t border-[#E7E1CF] pt-4 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#56851F] hover:text-[#153D13] hover:underline"
           >
             <ArrowLeft size={13} />
             Voltar para o cardápio público

@@ -65,8 +65,8 @@ export function PainelAdmin() {
 
   if (!hidratado) {
     return (
-      <div className="grid min-h-dvh place-items-center bg-[#F4F7FB]">
-        <span className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#2563EB]/25 border-t-[#2563EB]" />
+      <div className="grid min-h-dvh place-items-center bg-[#F9F6EC]">
+        <span className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#56851F]/25 border-t-[#153D13]" />
       </div>
     );
   }
@@ -85,8 +85,8 @@ export function PainelAdmin() {
   const { estabelecimento, categorias } = dados;
 
   return (
-    <div className="min-h-dvh bg-[#F4F7FB]">
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur">
+    <div className="min-h-dvh bg-[#F9F6EC]">
+      <header className="sticky top-0 z-30 border-b border-[#E7E1CF] bg-[#FFFDFA]/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
             <img
@@ -95,8 +95,8 @@ export function PainelAdmin() {
               className="h-9 w-9 rounded-xl object-cover shadow-sm"
             />
             <div>
-              <p className="font-display text-lg font-bold leading-tight text-[#0F172A]">{estabelecimento.nome}</p>
-              <p className="text-[11px] text-[#64748B]">Painel do Estabelecimento · Cardápio Digital</p>
+              <p className="font-display text-lg font-bold leading-tight text-[#153D13]">{estabelecimento.nome}</p>
+              <p className="text-[11px] text-[#5A6557]">Painel do Estabelecimento · Cardápio Digital</p>
             </div>
           </div>
 
@@ -104,18 +104,18 @@ export function PainelAdmin() {
             <span
               className={
                 "hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:inline-flex " +
-                (estabelecimento.aberto ? "bg-[#ECFDF5] text-[#059669]" : "bg-[#FFF1F2] text-[#E11D48]")
+                (estabelecimento.aberto ? "bg-[#56851F]/12 text-[#153D13]" : "bg-[#C93B2B]/10 text-[#C93B2B]")
               }
             >
               <span
-                className={"h-1.5 w-1.5 rounded-full " + (estabelecimento.aberto ? "bg-[#059669]" : "bg-[#E11D48]")}
+                className={"h-1.5 w-1.5 rounded-full " + (estabelecimento.aberto ? "bg-[#56851F]" : "bg-[#C93B2B]")}
               />
               {estabelecimento.aberto ? "Aberto" : "Fechado"}
             </span>
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#93C5FD] hover:text-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E1CF] bg-[#FFFDFA] px-3 py-2 text-xs font-semibold text-[#263024] transition-colors hover:border-[#56851F]/50 hover:text-[#153D13]"
             >
               Ver cardápio
               <ExternalLink size={13} />
@@ -123,7 +123,7 @@ export function PainelAdmin() {
             <button
               type="button"
               onClick={sair}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs font-semibold text-[#64748B] transition-colors hover:border-[#FECDD3] hover:text-[#E11D48]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E1CF] px-3 py-2 text-xs font-semibold text-[#5A6557] transition-colors hover:border-[#C93B2B]/35 hover:text-[#C93B2B]"
             >
               <LogOut size={13} />
               Sair
@@ -145,10 +145,10 @@ export function PainelAdmin() {
                 onClick={() => setAba(id)}
                 className={
                   "inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition-colors " +
-                  (ativa ? "border-[#2563EB] text-[#1D4ED8]" : "border-transparent text-[#64748B] hover:text-[#0F172A]")
+                  (ativa ? "border-[#56851F] text-[#153D13]" : "border-transparent text-[#5A6557] hover:text-[#263024]")
                 }
               >
-                <Icone size={15} />
+                <Icone size={15} className={ativa ? "text-[#56851F]" : ""} />
                 {label}
               </button>
             );

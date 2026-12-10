@@ -142,21 +142,21 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#153D13]/50 p-4 backdrop-blur-[2px]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onFechar();
       }}
     >
-      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
-          <h2 className="font-display text-xl font-bold text-[#0F172A]">
+      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-[#FFFDFA] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#E7E1CF] px-5 py-4">
+          <h2 className="font-display text-xl font-bold text-[#153D13]">
             {produtoEdicao ? "Editar produto" : "Novo produto"}
           </h2>
           <button
             type="button"
             onClick={onFechar}
             aria-label="Fechar modal"
-            className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9]"
+            className="rounded-lg p-1.5 text-[#5A6557] hover:bg-[#FFF6DF]"
           >
             <X size={18} />
           </button>
@@ -172,7 +172,7 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                 id="prod-nome"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
-                placeholder="Ex.: Pizza Margherita"
+                placeholder="Ex.: Bowl de Frango Grelhado & Quinoa"
                 className={estiloCampo}
               />
             </div>
@@ -233,47 +233,47 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                 id="prod-porcao"
                 value={porcao}
                 onChange={(e) => setPorcao(e.target.value)}
-                placeholder="Ex.: 350ml, Serve 2, 6 unidades"
+                placeholder="Ex.: 350g, 350ml, Serve 2"
                 className={estiloCampo}
               />
             </div>
 
             <div className="flex items-end pb-1">
-              <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#0F172A]">
+              <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#263024]">
                 <input
                   type="checkbox"
                   checked={disponivel}
                   onChange={(e) => setDisponivel(e.target.checked)}
-                  className="h-4 w-4 accent-[#2563EB]"
+                  className="h-4 w-4 accent-[#56851F]"
                 />
                 Disponível para pedidos agora
               </label>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+          <div className="rounded-xl border border-[#E7E1CF] bg-[#FFF6DF]/45 p-3.5">
             <span className={estiloRotulo}>Foto do item</span>
             <div className="mt-2.5 flex flex-wrap items-center gap-3">
               {foto ? (
                 <div className="relative">
-                  <img src={foto} alt="Preview" className="h-20 w-20 rounded-xl object-cover ring-1 ring-[#E2E8F0]" />
+                  <img src={foto} alt="Preview" className="h-20 w-20 rounded-xl object-cover ring-1 ring-[#E7E1CF]" />
                   <button
                     type="button"
                     onClick={() => setFoto(null)}
                     aria-label="Remover foto"
-                    className="absolute -right-2 -top-2 rounded-full bg-[#E11D48] p-1 text-white shadow"
+                    className="absolute -right-2 -top-2 rounded-full bg-[#C93B2B] p-1 text-white shadow"
                   >
                     <X size={11} />
                   </button>
                 </div>
               ) : (
-                <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-dashed border-[#CBD5E1] bg-white text-[11px] text-[#64748B]">
+                <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-dashed border-[#C9C2B0] bg-[#FFFDFA] text-[11px] text-[#5A6557]">
                   Sem foto
                 </div>
               )}
 
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#93C5FD]">
-                <Upload size={14} className="text-[#2563EB]" />
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E7E1CF] bg-[#FFFDFA] px-3.5 py-2 text-xs font-semibold text-[#263024] hover:border-[#56851F]/55">
+                <Upload size={14} className="text-[#56851F]" />
                 {enviandoFoto ? "Processando..." : "Escolher foto (JPG/PNG/WebP)"}
                 <input
                   type="file"
@@ -298,8 +298,8 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                     className={
                       "rounded-full border px-3 py-1 text-xs font-semibold transition-colors " +
                       (ativa
-                        ? "border-[#2563EB] bg-[#2563EB] text-white"
-                        : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#93C5FD]")
+                        ? "border-[#153D13] bg-[#153D13] text-[#FFFDFA]"
+                        : "border-[#E7E1CF] bg-[#FFFDFA] text-[#5A6557] hover:border-[#56851F]/50")
                     }
                   >
                     {tag}
@@ -309,16 +309,16 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
             </div>
           </div>
 
-          <div className="space-y-2.5 rounded-xl border border-[#E2E8F0] p-3.5">
+          <div className="space-y-2.5 rounded-xl border border-[#E7E1CF] p-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">Tamanhos / Variações</p>
-                <p className="text-[11px] text-[#64748B]">Ex.: Broto, Média, Grande (cada uma com seu preço)</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#153D13]">Tamanhos / Variações</p>
+                <p className="text-[11px] text-[#5A6557]">Ex.: 300g, 450g, Grande (cada uma com seu preço)</p>
               </div>
               <button
                 type="button"
                 onClick={() => setVariacoes((v) => [...v, { nome: "", preco: "" }])}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 text-xs font-semibold text-[#1D4ED8]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#56851F]/35 bg-[#FFF6DF] px-2.5 py-1 text-xs font-semibold text-[#153D13]"
               >
                 <Plus size={13} />
                 Adicionar
@@ -334,8 +334,8 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                       lista.map((item, i) => (i === idx ? { ...item, nome: e.target.value } : item)),
                     )
                   }
-                  placeholder="Nome (ex.: Grande 8 fatias)"
-                  className="flex-1 rounded-lg border border-[#E2E8F0] px-3 py-2 text-xs outline-none focus:border-[#2563EB]"
+                  placeholder="Nome (ex.: Porção 400g)"
+                  className="flex-1 rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-3 py-2 text-xs outline-none focus:border-[#56851F]"
                 />
                 <input
                   value={v.preco}
@@ -346,12 +346,12 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                   }
                   placeholder="Preço"
                   inputMode="decimal"
-                  className="w-24 rounded-lg border border-[#E2E8F0] px-3 py-2 text-xs outline-none focus:border-[#2563EB]"
+                  className="w-24 rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-3 py-2 text-xs outline-none focus:border-[#56851F]"
                 />
                 <button
                   type="button"
                   onClick={() => setVariacoes((lista) => lista.filter((_, i) => i !== idx))}
-                  className="rounded-lg p-2 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#E11D48]"
+                  className="rounded-lg p-2 text-[#5A6557] hover:bg-[#F9F6EC] hover:text-[#C93B2B]"
                 >
                   <Trash2 size={14} />
                 </button>
@@ -359,11 +359,11 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
             ))}
           </div>
 
-          <div className="space-y-3 rounded-xl border border-[#E2E8F0] p-3.5">
+          <div className="space-y-3 rounded-xl border border-[#E7E1CF] p-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">Adicionais / Complementos</p>
-                <p className="text-[11px] text-[#64748B]">Ex.: Borda recheada, Ponto da carne, Extras</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#153D13]">Adicionais / Complementos</p>
+                <p className="text-[11px] text-[#5A6557]">Ex.: Molho, Proteína extra, Acompanhamentos</p>
               </div>
               <button
                 type="button"
@@ -373,7 +373,7 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                     { nome: "", obrigatorio: false, max: "1", opcoes: [{ nome: "", preco: "0" }] },
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 text-xs font-semibold text-[#1D4ED8]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#56851F]/35 bg-[#FFF6DF] px-2.5 py-1 text-xs font-semibold text-[#153D13]"
               >
                 <Plus size={13} />
                 Novo grupo
@@ -381,17 +381,17 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
             </div>
 
             {grupos.map((grupo, gIdx) => (
-              <div key={gIdx} className="space-y-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+              <div key={gIdx} className="space-y-2.5 rounded-xl border border-[#E7E1CF] bg-[#FFF6DF]/40 p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     value={grupo.nome}
                     onChange={(e) =>
                       setGrupos((lista) => lista.map((g, i) => (i === gIdx ? { ...g, nome: e.target.value } : g)))
                     }
-                    placeholder="Nome do grupo (ex.: Borda)"
-                    className="min-w-[160px] flex-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs outline-none focus:border-[#2563EB]"
+                    placeholder="Nome do grupo (ex.: Escolha a base)"
+                    className="min-w-[160px] flex-1 rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-3 py-1.5 text-xs outline-none focus:border-[#56851F]"
                   />
-                  <label className="flex items-center gap-1.5 text-xs text-[#0F172A]">
+                  <label className="flex items-center gap-1.5 text-xs text-[#263024]">
                     <input
                       type="checkbox"
                       checked={grupo.obrigatorio}
@@ -400,11 +400,11 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                           lista.map((g, i) => (i === gIdx ? { ...g, obrigatorio: e.target.checked } : g)),
                         )
                       }
-                      className="accent-[#2563EB]"
+                      className="accent-[#56851F]"
                     />
                     Obrigatório
                   </label>
-                  <label className="flex items-center gap-1 text-xs text-[#64748B]">
+                  <label className="flex items-center gap-1 text-xs text-[#5A6557]">
                     Máx:
                     <input
                       type="number"
@@ -414,13 +414,13 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                       onChange={(e) =>
                         setGrupos((lista) => lista.map((g, i) => (i === gIdx ? { ...g, max: e.target.value } : g)))
                       }
-                      className="w-14 rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-center text-xs"
+                      className="w-14 rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-2 py-1 text-center text-xs"
                     />
                   </label>
                   <button
                     type="button"
                     onClick={() => setGrupos((lista) => lista.filter((_, i) => i !== gIdx))}
-                    className="rounded-lg p-1.5 text-[#64748B] hover:text-[#E11D48]"
+                    className="rounded-lg p-1.5 text-[#5A6557] hover:text-[#C93B2B]"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -443,8 +443,8 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                             ),
                           )
                         }
-                        placeholder="Opção (ex.: Catupiry)"
-                        className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#2563EB]"
+                        placeholder="Opção (ex.: Molho pesto)"
+                        className="flex-1 rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-2.5 py-1.5 text-xs outline-none focus:border-[#56851F]"
                       />
                       <input
                         value={op.preco}
@@ -462,7 +462,7 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                         }
                         placeholder="+ R$"
                         inputMode="decimal"
-                        className="w-20 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#2563EB]"
+                        className="w-20 rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-2.5 py-1.5 text-xs outline-none focus:border-[#56851F]"
                       />
                       <button
                         type="button"
@@ -473,7 +473,7 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                             ),
                           )
                         }
-                        className="rounded p-1 text-[#64748B] hover:text-[#E11D48]"
+                        className="rounded p-1 text-[#5A6557] hover:text-[#C93B2B]"
                       >
                         <X size={13} />
                       </button>
@@ -488,7 +488,7 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
                         ),
                       )
                     }
-                    className="text-[11px] font-semibold text-[#2563EB] hover:underline"
+                    className="text-[11px] font-semibold text-[#56851F] hover:text-[#153D13] hover:underline"
                   >
                     + Adicionar opção
                   </button>
@@ -498,20 +498,23 @@ export function ModalProduto({ categorias, categoriaPadraoId, produtoEdicao, onF
           </div>
 
           {erro && (
-            <p className="rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#E11D48]">
+            <p className="rounded-xl border border-[#C93B2B]/25 bg-[#C93B2B]/10 px-3 py-2 text-xs font-medium text-[#C93B2B]">
               {erro}
             </p>
           )}
 
-          <div className="flex items-center justify-end gap-2 border-t border-[#E2E8F0] pt-4">
+          <div className="flex items-center justify-end gap-2 border-t border-[#E7E1CF] pt-4">
             <button
               type="button"
               onClick={onFechar}
-              className="rounded-xl border border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold text-[#64748B] hover:bg-[#F8FAFC]"
+              className="rounded-xl border border-[#E7E1CF] px-4 py-2.5 text-xs font-semibold text-[#5A6557] hover:bg-[#FFF6DF]"
             >
               Cancelar
             </button>
-            <button type="submit" className="cd-cta-gradiente rounded-xl px-5 py-2.5 text-xs font-bold text-white">
+            <button
+              type="submit"
+              className="cd-cta-gradiente rounded-xl px-5 py-2.5 text-xs font-extrabold text-[#153D13]"
+            >
               {produtoEdicao ? "Salvar alterações" : "Criar produto"}
             </button>
           </div>

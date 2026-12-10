@@ -31,7 +31,7 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
       width: 512,
       margin: 2,
       errorCorrectionLevel: "M",
-      color: { dark: "#0F172A", light: "#FFFFFF" },
+      color: { dark: "#153D13", light: "#FFFDFA" },
     }).then((dataUrl) => {
       if (ativo) setQrGeral(dataUrl);
     });
@@ -69,7 +69,7 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
             width: 360,
             margin: 1,
             errorCorrectionLevel: "M",
-            color: { dark: "#0F172A", light: "#FFFFFF" },
+            color: { dark: "#153D13", light: "#FFFDFA" },
           });
           return { numero, url, imagem };
         }),
@@ -90,30 +90,30 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
             position: absolute;
             inset: 0;
             width: 100%;
-            background: #ffffff;
+            background: #fffdfa;
             padding: 8mm;
           }
           .nao-imprimir { display: none !important; }
         }
       `}</style>
 
-      <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+      <section className="rounded-2xl border border-[#E7E1CF] bg-[#FFFDFA] p-5 shadow-xs">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <div className="flex flex-col items-center rounded-2xl border border-[#DBEAFE] bg-[#F8FAFC] p-4">
+          <div className="flex flex-col items-center rounded-2xl border border-[#E7E1CF] bg-[#FFF6DF]/60 p-4">
             {qrGeral ? (
-              <img src={qrGeral} alt="QR Code do Cardápio" className="h-44 w-44 rounded-lg bg-white p-1" />
+              <img src={qrGeral} alt="QR Code do Cardápio" className="h-44 w-44 rounded-lg bg-[#FFFDFA] p-1" />
             ) : (
-              <div className="grid h-44 w-44 place-items-center text-xs text-[#64748B]">Gerando...</div>
+              <div className="grid h-44 w-44 place-items-center text-xs text-[#5A6557]">Gerando...</div>
             )}
-            <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">
+            <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#153D13]">
               Cardápio Digital
             </span>
           </div>
 
           <div className="flex-1 space-y-3">
             <div>
-              <h3 className="font-display text-xl font-bold text-[#0F172A]">Link & QR Code Geral</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+              <h3 className="font-display text-xl font-bold text-[#153D13]">Link & QR Code Geral</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#5A6557]">
                 Use este link na bio do Instagram, no WhatsApp ou imprima o QR Code para colar no balcão e na vitrine.
               </p>
             </div>
@@ -134,15 +134,15 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
               <button
                 type="button"
                 onClick={copiarLink}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#93C5FD] hover:text-[#1D4ED8]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E1CF] bg-[#FFFDFA] px-3.5 py-2 text-xs font-semibold text-[#263024] hover:border-[#56851F]/50 hover:text-[#153D13]"
               >
-                {copiado ? <Check size={14} className="text-[#059669]" /> : <Copy size={14} />}
+                {copiado ? <Check size={14} className="text-[#56851F]" /> : <Copy size={14} />}
                 {copiado ? "Link copiado!" : "Copiar link"}
               </button>
               <button
                 type="button"
                 onClick={baixarQrGeral}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#153D13] px-3.5 py-2 text-xs font-semibold text-[#FFFDFA] hover:bg-[#244F17]"
               >
                 <Download size={14} />
                 Baixar PNG
@@ -152,11 +152,11 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
         </div>
       </section>
 
-      <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+      <section className="rounded-2xl border border-[#E7E1CF] bg-[#FFFDFA] p-5 shadow-xs">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h3 className="font-display text-xl font-bold text-[#0F172A]">Folha de QR Codes por Mesa (A4)</h3>
-            <p className="mt-1 text-xs text-[#64748B]">
+            <h3 className="font-display text-xl font-bold text-[#153D13]">Folha de QR Codes por Mesa (A4)</h3>
+            <p className="mt-1 text-xs text-[#5A6557]">
               Cada QR Code já abre o cardápio identificando o número da mesa automaticamente no pedido do WhatsApp.
             </p>
           </div>
@@ -172,7 +172,7 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
                 min={1}
                 value={mesaInicio}
                 onChange={(e) => setMesaInicio(e.target.value)}
-                className="mt-1 w-20 rounded-xl border border-[#E2E8F0] px-3 py-2 text-center text-sm"
+                className="mt-1 w-20 rounded-xl border border-[#E7E1CF] bg-[#FFFDFA] px-3 py-2 text-center text-sm text-[#263024]"
               />
             </div>
             <div>
@@ -185,14 +185,14 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
                 min={1}
                 value={mesaFim}
                 onChange={(e) => setMesaFim(e.target.value)}
-                className="mt-1 w-20 rounded-xl border border-[#E2E8F0] px-3 py-2 text-center text-sm"
+                className="mt-1 w-20 rounded-xl border border-[#E7E1CF] bg-[#FFFDFA] px-3 py-2 text-center text-sm text-[#263024]"
               />
             </div>
             <button
               type="button"
               onClick={gerarQrMesas}
               disabled={gerandoMesas}
-              className="cd-cta-gradiente inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white"
+              className="cd-cta-gradiente inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold text-[#153D13]"
             >
               <QrCode size={14} />
               {gerandoMesas ? "Gerando..." : "Gerar folha"}
@@ -201,7 +201,7 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#153D13] px-4 py-2.5 text-xs font-semibold text-[#FFFDFA] hover:bg-[#244F17]"
               >
                 <Printer size={14} />
                 Imprimir A4
@@ -216,17 +216,17 @@ export function AbaQrCode({ estabelecimento }: { estabelecimento: Estabeleciment
               {mesasQr.map((mesa) => (
                 <div
                   key={mesa.numero}
-                  className="break-inside-avoid rounded-2xl border-2 border-[#DBEAFE] bg-white p-4 text-center"
+                  className="break-inside-avoid rounded-2xl border-2 border-[#E7E1CF] bg-[#FFFDFA] p-4 text-center"
                 >
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#56851F]">
                     {estabelecimento.nome}
                   </p>
-                  <p className="font-display mt-1 text-2xl font-extrabold text-[#0F172A]">Mesa {mesa.numero}</p>
+                  <p className="font-display mt-1 text-2xl font-extrabold text-[#153D13]">Mesa {mesa.numero}</p>
                   <img src={mesa.imagem} alt={`QR Code Mesa ${mesa.numero}`} className="mx-auto my-2.5 h-36 w-36" />
-                  <p className="text-[11px] leading-snug text-[#64748B]">
+                  <p className="text-[11px] leading-snug text-[#5A6557]">
                     Aponte a câmera do celular para abrir o cardápio e fazer seu pedido.
                   </p>
-                  <div className="mt-3 h-1 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9]" />
+                  <div className="mt-3 h-1.5 rounded-full bg-gradient-to-r from-[#153D13] via-[#56851F] to-[#FFD21A]" />
                 </div>
               ))}
             </div>

@@ -116,35 +116,35 @@ export function AbaCardapio({
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Categorias</p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#1D4ED8]">{categorias.length}</p>
+        <div className="rounded-2xl border border-[#E7E1CF] bg-[#FFFDFA] p-4 shadow-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6557]">Categorias</p>
+          <p className="font-display mt-1 text-2xl font-bold text-[#153D13]">{categorias.length}</p>
         </div>
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Itens no cardápio</p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">{totalProdutos}</p>
+        <div className="rounded-2xl border border-[#E7E1CF] bg-[#FFFDFA] p-4 shadow-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6557]">Itens no cardápio</p>
+          <p className="font-display mt-1 text-2xl font-bold text-[#56851F]">{totalProdutos}</p>
         </div>
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Pausados agora</p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#E11D48]">{pausados}</p>
+        <div className="rounded-2xl border border-[#E7E1CF] bg-[#FFFDFA] p-4 shadow-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6557]">Pausados agora</p>
+          <p className="font-display mt-1 text-2xl font-bold text-[#C93B2B]">{pausados}</p>
         </div>
       </div>
 
       <form
         onSubmit={criarCategoria}
-        className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs"
+        className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E7E1CF] bg-[#FFFDFA] p-4 shadow-xs"
       >
         <input
           value={novaCatNome}
           onChange={(e) => setNovaCatNome(e.target.value)}
-          placeholder="Nova categoria (ex.: Promoções, Bebidas, Porções)"
-          className="min-w-[200px] flex-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-sm outline-none focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15"
+          placeholder="Nova categoria (ex.: Bowls Fit, Saladas, Sucos Detox)"
+          className="min-w-[200px] flex-1 rounded-xl border border-[#E7E1CF] bg-[#F9F6EC] px-3.5 py-2.5 text-sm text-[#263024] outline-none focus:border-[#56851F] focus:bg-[#FFFDFA] focus:ring-2 focus:ring-[#56851F]/18"
         />
         <select
           value={novaCatIcone}
           onChange={(e) => setNovaCatIcone(e.target.value)}
           aria-label="Ícone da categoria"
-          className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-sm outline-none focus:border-[#2563EB] focus:bg-white"
+          className="rounded-xl border border-[#E7E1CF] bg-[#F9F6EC] px-3 py-2.5 text-sm text-[#263024] outline-none focus:border-[#56851F] focus:bg-[#FFFDFA]"
         >
           {ICONES_CATEGORIA.map((ic) => (
             <option key={ic.id} value={ic.id}>
@@ -155,7 +155,7 @@ export function AbaCardapio({
         <button
           type="submit"
           disabled={!novaCatNome.trim()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#153D13] px-4 py-2.5 text-xs font-semibold text-[#FFFDFA] transition-colors hover:bg-[#244F17] disabled:opacity-50"
         >
           <Plus size={15} />
           Criar categoria
@@ -171,22 +171,22 @@ export function AbaCardapio({
             <section
               key={cat.id}
               className={
-                "overflow-hidden rounded-2xl border bg-white shadow-xs " +
-                (cat.ativa ? "border-[#E2E8F0]" : "border-dashed border-[#CBD5E1] opacity-80")
+                "overflow-hidden rounded-2xl border bg-[#FFFDFA] shadow-xs " +
+                (cat.ativa ? "border-[#E7E1CF]" : "border-dashed border-[#C9C2B0] opacity-80")
               }
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E1CF] bg-[#FFF6DF]/60 px-4 py-3">
                 {emEdicao ? (
                   <div className="flex flex-1 flex-wrap items-center gap-2">
                     <input
                       value={editCatNome}
                       onChange={(e) => setEditCatNome(e.target.value)}
-                      className="rounded-lg border border-[#2563EB] bg-white px-2.5 py-1 text-sm font-semibold outline-none"
+                      className="rounded-lg border border-[#56851F] bg-[#FFFDFA] px-2.5 py-1 text-sm font-semibold outline-none"
                     />
                     <select
                       value={editCatIcone}
                       onChange={(e) => setEditCatIcone(e.target.value)}
-                      className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-xs"
+                      className="rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] px-2 py-1 text-xs"
                     >
                       {ICONES_CATEGORIA.map((ic) => (
                         <option key={ic.id} value={ic.id}>
@@ -197,30 +197,30 @@ export function AbaCardapio({
                     <button
                       type="button"
                       onClick={() => salvarEdicaoCategoria(cat.id)}
-                      className="rounded-lg bg-[#2563EB] px-3 py-1 text-xs font-semibold text-white"
+                      className="rounded-lg bg-[#153D13] px-3 py-1 text-xs font-semibold text-[#FFFDFA]"
                     >
                       Salvar
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditandoCatId(null)}
-                      className="text-xs font-medium text-[#64748B]"
+                      className="text-xs font-medium text-[#5A6557]"
                     >
                       Cancelar
                     </button>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFFDFA] text-[#56851F] ring-1 ring-[#E7E1CF]">
                       <Icone size={15} />
                     </span>
-                    <h3 className="font-display text-lg font-bold text-[#0F172A]">{cat.nome}</h3>
+                    <h3 className="font-display text-lg font-bold text-[#153D13]">{cat.nome}</h3>
                     {!cat.ativa && (
-                      <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#64748B]">
+                      <span className="rounded-full bg-[#F3EFE2] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#5A6557]">
                         Oculta
                       </span>
                     )}
-                    <span className="text-xs text-[#64748B]">({cat.produtos.length})</span>
+                    <span className="text-xs text-[#5A6557]">({cat.produtos.length})</span>
                   </div>
                 )}
 
@@ -230,7 +230,7 @@ export function AbaCardapio({
                     onClick={() => moverCategoria(idx, -1)}
                     disabled={idx === 0}
                     title="Mover para cima"
-                    className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:text-[#0F172A] disabled:opacity-30"
+                    className="rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] p-1.5 text-[#5A6557] hover:text-[#153D13] disabled:opacity-30"
                   >
                     <ArrowUp size={13} />
                   </button>
@@ -239,7 +239,7 @@ export function AbaCardapio({
                     onClick={() => moverCategoria(idx, 1)}
                     disabled={idx === categorias.length - 1}
                     title="Mover para baixo"
-                    className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:text-[#0F172A] disabled:opacity-30"
+                    className="rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] p-1.5 text-[#5A6557] hover:text-[#153D13] disabled:opacity-30"
                   >
                     <ArrowDown size={13} />
                   </button>
@@ -251,7 +251,7 @@ export function AbaCardapio({
                       setEditCatIcone(cat.icone);
                     }}
                     title="Renomear categoria"
-                    className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:text-[#2563EB]"
+                    className="rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] p-1.5 text-[#5A6557] hover:text-[#56851F]"
                   >
                     <Pencil size={13} />
                   </button>
@@ -259,7 +259,7 @@ export function AbaCardapio({
                     type="button"
                     onClick={() => alternarCategoria(cat)}
                     title={cat.ativa ? "Ocultar categoria" : "Mostrar categoria"}
-                    className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:text-[#0F172A]"
+                    className="rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] p-1.5 text-[#5A6557] hover:text-[#153D13]"
                   >
                     {cat.ativa ? <Eye size={13} /> : <EyeOff size={13} />}
                   </button>
@@ -267,14 +267,14 @@ export function AbaCardapio({
                     type="button"
                     onClick={() => excluirCategoria(cat)}
                     title="Excluir categoria"
-                    className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:text-[#E11D48]"
+                    className="rounded-lg border border-[#E7E1CF] bg-[#FFFDFA] p-1.5 text-[#5A6557] hover:text-[#C93B2B]"
                   >
                     <Trash2 size={13} />
                   </button>
                   <button
                     type="button"
                     onClick={() => setModalProduto({ aberto: true, categoriaPadraoId: cat.id, produto: null })}
-                    className="cd-cta-gradiente ml-1 inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white"
+                    className="cd-cta-gradiente ml-1 inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-extrabold text-[#153D13]"
                   >
                     <Plus size={13} />
                     Produto
@@ -283,11 +283,11 @@ export function AbaCardapio({
               </div>
 
               {cat.produtos.length === 0 ? (
-                <div className="px-4 py-6 text-center text-xs text-[#64748B]">
+                <div className="px-4 py-6 text-center text-xs text-[#5A6557]">
                   Nenhum produto nesta categoria ainda.
                 </div>
               ) : (
-                <div className="divide-y divide-[#E2E8F0]">
+                <div className="divide-y divide-[#E7E1CF]">
                   {cat.produtos.map((prod) => {
                     const precoMin =
                       prod.variacoes.length > 0 ? Math.min(...prod.variacoes.map((v) => v.preco)) : prod.preco;
@@ -298,21 +298,21 @@ export function AbaCardapio({
                             src={prod.foto}
                             alt=""
                             className={
-                              "h-14 w-14 shrink-0 rounded-xl object-cover ring-1 ring-[#E2E8F0] " +
+                              "h-14 w-14 shrink-0 rounded-xl object-cover ring-1 ring-[#E7E1CF] " +
                               (!prod.disponivel ? "opacity-45 grayscale" : "")
                             }
                           />
                         ) : (
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] text-[10px] text-[#64748B] ring-1 ring-[#E2E8F0]">
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F9F6EC] text-[10px] text-[#5A6557] ring-1 ring-[#E7E1CF]">
                             Sem foto
                           </div>
                         )}
 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="font-display text-sm font-bold text-[#0F172A]">{prod.nome}</p>
+                            <p className="font-display text-sm font-bold text-[#263024]">{prod.nome}</p>
                             {!prod.disponivel && (
-                              <span className="rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-semibold text-[#E11D48]">
+                              <span className="rounded-full bg-[#C93B2B]/10 px-2 py-0.5 text-[10px] font-semibold text-[#C93B2B]">
                                 Pausado
                               </span>
                             )}
@@ -321,14 +321,14 @@ export function AbaCardapio({
                             ))}
                           </div>
                           {prod.descricao && (
-                            <p className="mt-0.5 line-clamp-1 text-xs text-[#64748B]">{prod.descricao}</p>
+                            <p className="mt-0.5 line-clamp-1 text-xs text-[#5A6557]">{prod.descricao}</p>
                           )}
-                          <p className="mt-1 text-xs font-bold tabular-nums text-[#1D4ED8]">
+                          <p className="mt-1 text-xs font-bold tabular-nums text-[#56851F]">
                             {prod.variacoes.length > 0
                               ? `a partir de ${brl(precoMin)} (${prod.variacoes.length} tamanhos)`
                               : brl(precoMin)}
                             {prod.gruposComplemento.length > 0 && (
-                              <span className="ml-2 font-normal text-[#64748B]">
+                              <span className="ml-2 font-normal text-[#5A6557]">
                                 · {prod.gruposComplemento.length} grupo(s) de adicionais
                               </span>
                             )}
@@ -342,8 +342,8 @@ export function AbaCardapio({
                             className={
                               "rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors " +
                               (prod.disponivel
-                                ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#059669] hover:bg-[#D1FAE5]"
-                                : "border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A]")
+                                ? "border-[#56851F]/35 bg-[#56851F]/10 text-[#153D13] hover:bg-[#56851F]/20"
+                                : "border-[#E7E1CF] bg-[#F9F6EC] text-[#5A6557] hover:text-[#263024]")
                             }
                           >
                             {prod.disponivel ? "Ativo" : "Pausado"}
@@ -354,7 +354,7 @@ export function AbaCardapio({
                               setModalProduto({ aberto: true, categoriaPadraoId: prod.categoriaId, produto: prod })
                             }
                             aria-label={`Editar ${prod.nome}`}
-                            className="rounded-lg border border-[#E2E8F0] p-2 text-[#64748B] hover:border-[#93C5FD] hover:text-[#2563EB]"
+                            className="rounded-lg border border-[#E7E1CF] p-2 text-[#5A6557] hover:border-[#56851F]/50 hover:text-[#153D13]"
                           >
                             <Pencil size={14} />
                           </button>
@@ -362,7 +362,7 @@ export function AbaCardapio({
                             type="button"
                             onClick={() => excluirProduto(prod)}
                             aria-label={`Excluir ${prod.nome}`}
-                            className="rounded-lg border border-[#E2E8F0] p-2 text-[#64748B] hover:border-[#FECDD3] hover:text-[#E11D48]"
+                            className="rounded-lg border border-[#E7E1CF] p-2 text-[#5A6557] hover:border-[#C93B2B]/40 hover:text-[#C93B2B]"
                           >
                             <Trash2 size={14} />
                           </button>

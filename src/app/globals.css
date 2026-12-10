@@ -4,37 +4,35 @@
   --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
-/* Paleta "Azul Safira Luminoso" — moderna, limpa e executiva (sem tons dark pesados) */
+/* Paleta oficial "Comida Fitness em Tons Naturais" */
 :root {
-  --cd-azul: #1d4ed8;
-  --cd-azul-vivo: #2563eb;
-  --cd-azul-profundo: #1e40af;
-  --cd-celeste: #0ea5e9;
-  --cd-gelo: #eff6ff;
-  --cd-fundo: #f4f7fb;
-  --cd-superficie: #ffffff;
-  --cd-texto: #0f172a;
-  --cd-texto-secundario: #64748b;
-  --cd-borda: #e2e8f0;
-  --cd-sucesso: #059669;
+  --cd-creme: #fff6df;
+  --cd-verde-escuro: #153d13;
+  --cd-verde-folha: #56851f;
+  --cd-amarelo: #ffd21a;
+  --cd-branco-quente: #fffdfa;
+  --cd-carvao: #263024;
+  --cd-texto-secundario: #5a6557;
+  --cd-borda: #e7e1cf;
+  --cd-fundo: #f9f6ec;
 }
 
-/* Fundo luminoso para tela de login e destaques */
-.cd-fundo-azul {
+/* Fundo natural para tela de login e destaques */
+.cd-fundo-natural {
   background-image:
-    radial-gradient(80% 55% at 85% 10%, rgba(56, 189, 248, 0.32), transparent 60%),
-    radial-gradient(70% 50% at 10% 90%, rgba(96, 165, 250, 0.25), transparent 60%),
-    linear-gradient(145deg, #1d4ed8 0%, #2563eb 48%, #0284c7 100%);
+    radial-gradient(75% 50% at 88% 12%, rgba(255, 210, 26, 0.22), transparent 60%),
+    radial-gradient(70% 50% at 10% 90%, rgba(86, 133, 31, 0.35), transparent 60%),
+    linear-gradient(150deg, #153d13 0%, #244f17 55%, #3d6b1b 100%);
 }
 
-/* Botão primário de ação — gradiente safira para celeste com brilho sutil */
+/* Botão primário de ação — Amarelo Girassol com texto Verde-Escuro (alto contraste AAA) */
 .cd-cta-gradiente {
-  background-image: linear-gradient(105deg, #2563eb 0%, #1d4ed8 55%, #0284c7 100%);
-  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.65);
+  background-image: linear-gradient(105deg, #ffd21a 0%, #f5c300 100%);
+  box-shadow: 0 10px 24px -12px rgba(21, 61, 19, 0.45);
 }
 .cd-cta-gradiente:hover {
-  background-image: linear-gradient(105deg, #1d4ed8 0%, #1e40af 55%, #0369a1 100%);
-  box-shadow: 0 12px 26px -8px rgba(29, 78, 216, 0.7);
+  background-image: linear-gradient(105deg, #f5c300 0%, #e6b400 100%);
+  box-shadow: 0 12px 26px -10px rgba(21, 61, 19, 0.55);
 }
 
 html,
@@ -44,8 +42,8 @@ body {
 }
 
 body {
-  background-color: #f4f7fb;
-  color: #0f172a;
+  background-color: #f9f6ec;
+  color: #263024;
   font-weight: 500;
 }
 
@@ -56,7 +54,7 @@ body {
   display: none;
 }
 
-/* Plus Jakarta Sans para títulos modernos, limpos e autoritativos */
+/* Plus Jakarta Sans para títulos modernos, limpos e naturais */
 .font-display {
   font-family:
     "Plus Jakarta Sans",
